@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="cyber">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,11 +16,196 @@
   --cyan:      #00ffe5;
   --pink:      #ff2d7a;
   --yellow:    #ffe600;
+  --on-accent:#07071a;
+  --on-accent-hover:#07071a;
+  --outline-fill:rgba(240,240,255,.035);
+  --tag-3-text:#f5d4ff;
+  --tag-2-text:#d7fffb;
+  --tag-1-text:#fff7b0;
+  --result-num:#d7fffb;
+  --canvas-opacity:.72;
   --white:     #f0f0ff;
   --muted:     #7a7a9a;
+  --text-soft: rgba(240,240,255,.78);
+  --text-faint:rgba(240,240,255,.64);
+  --nav-bg:    rgba(7,7,26,.90);
+  --nav-bg-strong:rgba(7,7,26,.97);
+  --surface-card:rgba(14,14,40,.76);
+  --surface-card-strong:rgba(14,14,40,.90);
+  --surface-subtle:rgba(191,0,255,.07);
+  --surface-hover:rgba(191,0,255,.12);
+  --accent-bg:rgba(191,0,255,.12);
+  --accent-bg-hover:rgba(191,0,255,.24);
+  --accent-border:rgba(191,0,255,.30);
+  --accent-border-strong:rgba(191,0,255,.55);
+  --cyan-border:rgba(0,255,229,.34);
+  --tag-3-bg:rgba(191,0,255,.16);
+  --tag-3-border:rgba(191,0,255,.34);
+  --tag-2-bg:rgba(0,255,229,.10);
+  --tag-2-border:rgba(0,255,229,.28);
+  --tag-1-bg:rgba(255,230,0,.10);
+  --tag-1-border:rgba(255,230,0,.24);
+  --modal-overlay:rgba(7,7,26,.86);
   --nav-w:     220px;
   --font-disp: 'Space Grotesk', sans-serif;
   --font-body: 'Noto Sans JP', sans-serif;
+}
+
+html[data-theme="cyber"]{
+  --bg:        #07071a;
+  --surface:   #0e0e28;
+  --border:    rgba(191,0,255,.25);
+  --purple:    #bf00ff;
+  --cyan:      #00ffe5;
+  --pink:      #ff2d7a;
+  --yellow:    #ffe600;
+  --on-accent:#07071a;
+  --on-accent-hover:#07071a;
+  --outline-fill:rgba(240,240,255,.035);
+  --tag-3-text:#f5d4ff;
+  --tag-2-text:#d7fffb;
+  --tag-1-text:#fff7b0;
+  --result-num:#d7fffb;
+  --canvas-opacity:.72;
+  --white:     #f0f0ff;
+  --muted:     #8d8daf;
+  --text-soft: rgba(240,240,255,.80);
+  --text-faint:rgba(240,240,255,.66);
+  --nav-bg:    rgba(7,7,26,.90);
+  --nav-bg-strong:rgba(7,7,26,.97);
+  --surface-card:rgba(14,14,40,.78);
+  --surface-card-strong:rgba(14,14,40,.92);
+  --surface-subtle:rgba(191,0,255,.07);
+  --surface-hover:rgba(191,0,255,.12);
+  --accent-bg:rgba(191,0,255,.12);
+  --accent-bg-hover:rgba(191,0,255,.25);
+  --accent-border:rgba(191,0,255,.32);
+  --accent-border-strong:rgba(191,0,255,.58);
+  --cyan-border:rgba(0,255,229,.34);
+  --tag-3-bg:rgba(191,0,255,.17);
+  --tag-3-border:rgba(191,0,255,.36);
+  --tag-2-bg:rgba(0,255,229,.11);
+  --tag-2-border:rgba(0,255,229,.30);
+  --tag-1-bg:rgba(255,230,0,.11);
+  --tag-1-border:rgba(255,230,0,.25);
+  --modal-overlay:rgba(7,7,26,.86);
+}
+html[data-theme="navy"]{
+  --bg:        #07111f;
+  --surface:   #0e1b2d;
+  --border:    rgba(77,163,255,.30);
+  --purple:    #63b3ff;
+  --cyan:      #9be7ff;
+  --pink:      #f78ac5;
+  --yellow:    #ffd84d;
+  --on-accent:#07111f;
+  --on-accent-hover:#07111f;
+  --outline-fill:rgba(243,249,255,.04);
+  --tag-3-text:#d7ecff;
+  --tag-2-text:#e6fbff;
+  --tag-1-text:#fff2a6;
+  --result-num:#e6fbff;
+  --canvas-opacity:.70;
+  --white:     #f3f9ff;
+  --muted:     #aac0d5;
+  --text-soft: rgba(243,249,255,.82);
+  --text-faint:rgba(243,249,255,.68);
+  --nav-bg:    rgba(7,17,31,.92);
+  --nav-bg-strong:rgba(7,17,31,.98);
+  --surface-card:rgba(14,27,45,.82);
+  --surface-card-strong:rgba(14,27,45,.94);
+  --surface-subtle:rgba(77,163,255,.10);
+  --surface-hover:rgba(77,163,255,.16);
+  --accent-bg:rgba(77,163,255,.14);
+  --accent-bg-hover:rgba(77,163,255,.26);
+  --accent-border:rgba(77,163,255,.36);
+  --accent-border-strong:rgba(77,163,255,.64);
+  --cyan-border:rgba(125,211,252,.38);
+  --tag-3-bg:rgba(77,163,255,.18);
+  --tag-3-border:rgba(77,163,255,.40);
+  --tag-2-bg:rgba(125,211,252,.13);
+  --tag-2-border:rgba(125,211,252,.34);
+  --tag-1-bg:rgba(250,204,21,.14);
+  --tag-1-border:rgba(250,204,21,.32);
+  --modal-overlay:rgba(7,17,31,.88);
+}
+html[data-theme="paper"]{
+  --bg:        #f7f2e8;
+  --surface:   #fffaf0;
+  --border:    rgba(88,62,34,.28);
+  --purple:    #7b4a22;
+  --cyan:      #1f6478;
+  --pink:      #a34343;
+  --yellow:    #8a5a10;
+  --on-accent:#fffaf0;
+  --on-accent-hover:#fffaf0;
+  --outline-fill:rgba(123,74,34,.075);
+  --tag-3-text:#5f3516;
+  --tag-2-text:#174e5f;
+  --tag-1-text:#6f4500;
+  --result-num:#174e5f;
+  --canvas-opacity:.22;
+  --white:     #211d18;
+  --muted:     #665a4e;
+  --text-soft: rgba(33,29,24,.82);
+  --text-faint:rgba(33,29,24,.68);
+  --nav-bg:    rgba(255,250,240,.94);
+  --nav-bg-strong:rgba(255,250,240,.98);
+  --surface-card:rgba(255,250,240,.97);
+  --surface-card-strong:rgba(255,250,240,1);
+  --surface-subtle:rgba(123,74,34,.08);
+  --surface-hover:rgba(123,74,34,.14);
+  --accent-bg:rgba(123,74,34,.10);
+  --accent-bg-hover:rgba(123,74,34,.18);
+  --accent-border:rgba(123,74,34,.32);
+  --accent-border-strong:rgba(123,74,34,.56);
+  --cyan-border:rgba(31,100,120,.32);
+  --tag-3-bg:rgba(123,74,34,.14);
+  --tag-3-border:rgba(123,74,34,.36);
+  --tag-2-bg:rgba(31,100,120,.12);
+  --tag-2-border:rgba(31,100,120,.34);
+  --tag-1-bg:rgba(138,90,16,.12);
+  --tag-1-border:rgba(138,90,16,.32);
+  --modal-overlay:rgba(33,29,24,.36);
+}
+html[data-theme="forest"]{
+  --bg:        #07140f;
+  --surface:   #0d2118;
+  --border:    rgba(52,211,153,.28);
+  --purple:    #52e0a9;
+  --cyan:      #b6f7db;
+  --pink:      #f5b041;
+  --yellow:    #ffe08a;
+  --on-accent:#07140f;
+  --on-accent-hover:#07140f;
+  --outline-fill:rgba(240,255,248,.04);
+  --tag-3-text:#dcffef;
+  --tag-2-text:#ecfff6;
+  --tag-1-text:#fff1b8;
+  --result-num:#ecfff6;
+  --canvas-opacity:.70;
+  --white:     #f0fff8;
+  --muted:     #a6cabb;
+  --text-soft: rgba(240,255,248,.82);
+  --text-faint:rgba(240,255,248,.68);
+  --nav-bg:    rgba(7,20,15,.92);
+  --nav-bg-strong:rgba(7,20,15,.98);
+  --surface-card:rgba(13,33,24,.82);
+  --surface-card-strong:rgba(13,33,24,.94);
+  --surface-subtle:rgba(52,211,153,.10);
+  --surface-hover:rgba(52,211,153,.16);
+  --accent-bg:rgba(52,211,153,.14);
+  --accent-bg-hover:rgba(52,211,153,.26);
+  --accent-border:rgba(52,211,153,.36);
+  --accent-border-strong:rgba(52,211,153,.62);
+  --cyan-border:rgba(167,243,208,.38);
+  --tag-3-bg:rgba(52,211,153,.18);
+  --tag-3-border:rgba(52,211,153,.40);
+  --tag-2-bg:rgba(167,243,208,.13);
+  --tag-2-border:rgba(167,243,208,.34);
+  --tag-1-bg:rgba(253,230,138,.14);
+  --tag-1-border:rgba(253,230,138,.32);
+  --modal-overlay:rgba(7,20,15,.88);
 }
 
 /* ── RESET ───────────────────────────────────────────────── */
@@ -44,7 +229,7 @@ body.no-scroll{overflow:hidden}
 ::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
 
 /* ── CANVAS BG ───────────────────────────────────────────── */
-#cosmos{position:fixed;inset:0;z-index:0;pointer-events:none}
+#cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--canvas-opacity)}
 
 /* ── GRAIN OVERLAY ───────────────────────────────────────── */
 body::after{
@@ -62,7 +247,7 @@ body::after{
   display:flex;flex-direction:column;
   padding:2.5rem 1.5rem;
   border-right:1px solid var(--border);
-  background:rgba(7,7,26,.85);
+  background:var(--nav-bg);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
 }
@@ -93,11 +278,35 @@ body::after{
   width:2px;height:0;background:var(--purple);border-radius:2px;
   transition:height .2s;
 }
-.nav-link:hover,.nav-link.active{color:var(--white);background:rgba(191,0,255,.08)}
+.nav-link:hover,.nav-link.active{color:var(--white);background:var(--surface-subtle)}
 .nav-link:hover::before,.nav-link.active::before{height:70%}
 
-#lang-btn{
+.theme-panel{
   margin-top:auto;
+  display:flex;flex-direction:column;gap:.45rem;
+}
+.theme-panel label{
+  font-family:var(--font-disp);font-size:.6rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.theme-select{
+  width:100%;
+  background:var(--surface-card);
+  color:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:.45rem .6rem;
+  font-family:var(--font-disp);font-size:.68rem;font-weight:700;
+  letter-spacing:.05em;
+  cursor:pointer;
+  outline:none;
+}
+.theme-select:hover,.theme-select:focus{border-color:var(--cyan)}
+.theme-select option{background:var(--surface);color:var(--white)}
+#mobile-menu .theme-panel{margin-top:1rem;width:min(220px,70vw)}
+
+#lang-btn{
+  margin-top:.75rem;
   font-family:var(--font-disp);font-size:.7rem;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);
@@ -113,7 +322,7 @@ body::after{
   display:none;
   position:fixed;top:0;left:0;right:0;z-index:100;
   padding:.75rem 1.25rem;
-  background:rgba(7,7,26,.9);
+  background:var(--nav-bg);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
   align-items:center;justify-content:space-between;
@@ -125,7 +334,7 @@ body::after{
 #mobile-menu{
   display:none;
   position:fixed;inset:0;z-index:99;
-  background:rgba(7,7,26,.97);
+  background:var(--nav-bg-strong);
   flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
   padding-top:4rem;
 }
@@ -178,15 +387,15 @@ body::after{
 }
 .hero-name{
   font-family:var(--font-disp);
-  font-size:clamp(3.5rem,9vw,8rem);
+  font-size:clamp(2.1rem,4.8vw,4.1rem);
   font-weight:700;
-  line-height:.95;
+  line-height:1.08;
   letter-spacing:-.03em;
-  margin-bottom:1rem;
+  margin-bottom:1.4rem;
 }
 .hero-name .outline{
   -webkit-text-stroke:2px var(--purple);
-  color:transparent;
+  color:var(--outline-fill);
 }
 .hero-name .solid{color:var(--white)}
 .hero-en{
@@ -208,7 +417,7 @@ body::after{
 .hero-desc{
   max-width:540px;
   font-size:.95rem;
-  color:rgba(240,240,255,.7);
+  color:var(--text-soft);
   line-height:1.9;
   margin-bottom:3rem;
 }
@@ -216,13 +425,13 @@ body::after{
   display:inline-flex;align-items:center;gap:.6rem;
   font-family:var(--font-disp);font-size:.8rem;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;
-  color:var(--bg);
+  color:var(--on-accent);
   background:var(--purple);
   padding:.75rem 1.75rem;
   clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
   transition:background .2s,transform .2s;
 }
-.hero-cta:hover{background:var(--cyan);transform:translateX(4px)}
+.hero-cta:hover{background:var(--cyan);color:var(--on-accent-hover);transform:translateX(4px)}
 
 .hero-stats{
   position:absolute;right:4rem;bottom:4rem;
@@ -249,7 +458,7 @@ body::after{
   margin-top:3rem;
 }
 .about-text p{
-  color:rgba(240,240,255,.75);
+  color:var(--text-soft);
   line-height:1.95;
   margin-bottom:1.2rem;
 }
@@ -269,17 +478,17 @@ body::after{
   padding:1rem 1.25rem;
   border:1px solid var(--border);
   border-radius:4px;
-  background:rgba(191,0,255,.03);
+  background:var(--surface-subtle);
   transition:border-color .2s,background .2s;
 }
-.meta-item:hover{border-color:var(--purple);background:rgba(191,0,255,.07)}
+.meta-item:hover{border-color:var(--purple);background:var(--surface-hover)}
 .meta-icon{
   width:2rem;height:2rem;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
   font-size:.85rem;
   color:var(--cyan);
-  border:1px solid rgba(0,255,229,.3);
+  border:1px solid var(--cyan-border);
   border-radius:3px;
 }
 .meta-body .label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
@@ -294,7 +503,7 @@ body::after{
 }
 .skill-card{
   border:1px solid var(--border);
-  background:rgba(14,14,40,.7);
+  background:var(--surface-card);
   padding:1.5rem;
   position:relative;
   overflow:hidden;
@@ -318,8 +527,8 @@ body::after{
   font-size:.9rem;color:var(--purple);
   width:2rem;height:2rem;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(191,0,255,.1);
-  border:1px solid rgba(191,0,255,.25);
+  background:var(--accent-bg);
+  border:1px solid var(--accent-border);
   border-radius:3px;
   flex-shrink:0;
 }
@@ -330,12 +539,17 @@ body::after{
 .skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .stag{
   font-family:var(--font-disp);font-size:.65rem;font-weight:500;
-  letter-spacing:.04em;padding:.3rem .65rem;border-radius:2px;
+  letter-spacing:.04em;padding:.3rem .65rem;border-radius:2px;font-weight:700;
 }
-.stag-3{background:rgba(191,0,255,.15);color:var(--purple);border:1px solid rgba(191,0,255,.3)}
-.stag-2{background:rgba(0,255,229,.08);color:var(--cyan);border:1px solid rgba(0,255,229,.2)}
-.stag-1{background:rgba(255,230,0,.06);color:var(--yellow);border:1px solid rgba(255,230,0,.15)}
+.stag-3{background:var(--tag-3-bg);color:var(--tag-3-text);border:1px solid var(--tag-3-border)}
+.stag-2{background:var(--tag-2-bg);color:var(--tag-2-text);border:1px solid var(--tag-2-border)}
+.stag-1{background:var(--tag-1-bg);color:var(--tag-1-text);border:1px solid var(--tag-1-border)}
 .stag-note{font-size:.6rem;color:var(--muted);display:block;margin-top:.1rem}
+
+/* ── CONTRAST GUARD ───────────────────────────────────────── */
+.skill-card,.research-card,.ach-card,.meta-item,.result-box,.feat-row,#modal-box{
+  box-shadow:0 10px 28px rgba(0,0,0,.16);
+}
 
 /* ── RESEARCH ────────────────────────────────────────────── */
 .research-card{
@@ -344,7 +558,7 @@ body::after{
   gap:2rem;
   padding:2rem 2.5rem;
   border:1px solid var(--border);
-  background:rgba(14,14,40,.6);
+  background:var(--surface-card);
   cursor:pointer;
   transition:border-color .25s,background .25s;
   margin-bottom:1.5rem;
@@ -359,7 +573,7 @@ body::after{
   transform:scaleY(0);transform-origin:top;
   transition:transform .3s;
 }
-.research-card:hover{border-color:rgba(191,0,255,.5);background:rgba(191,0,255,.04)}
+.research-card:hover{border-color:var(--accent-border-strong);background:var(--surface-hover)}
 .research-card:hover::before{transform:scaleY(1)}
 .research-icon-wrap{
   width:3.5rem;height:3.5rem;
@@ -368,7 +582,7 @@ body::after{
   font-size:1.4rem;
   color:var(--purple);
   flex-shrink:0;
-  background:rgba(191,0,255,.05);
+  background:var(--surface-subtle);
   transition:border-color .25s,color .25s;
 }
 .research-card:hover .research-icon-wrap{border-color:var(--purple);color:var(--cyan)}
@@ -382,7 +596,7 @@ body::after{
   font-family:var(--font-disp);font-size:1.1rem;font-weight:700;
   color:var(--white);margin-bottom:.75rem;line-height:1.4;
 }
-.research-desc{font-size:.85rem;color:rgba(240,240,255,.65);line-height:1.8}
+.research-desc{font-size:.85rem;color:var(--text-faint);line-height:1.8}
 .research-more{
   display:inline-flex;align-items:center;gap:.4rem;
   margin-top:.9rem;
@@ -402,7 +616,7 @@ body::after{
 }
 .ach-card{
   border:1px solid var(--border);
-  background:rgba(14,14,40,.65);
+  background:var(--surface-card);
   padding:1.75rem;
   cursor:pointer;
   position:relative;overflow:hidden;
@@ -418,7 +632,7 @@ body::after{
   font-family:var(--font-disp);font-size:.95rem;font-weight:700;
   color:var(--white);margin-bottom:.65rem;line-height:1.45;
 }
-.ach-summary{font-size:.8rem;color:rgba(240,240,255,.6);line-height:1.75;margin-bottom:1rem}
+.ach-summary{font-size:.8rem;color:var(--text-faint);line-height:1.75;margin-bottom:1rem}
 .ach-arrow{
   font-family:var(--font-disp);font-size:.65rem;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;
@@ -473,7 +687,7 @@ body::after{
   color:var(--white);margin-bottom:.2rem;
 }
 .tl-sub{font-size:.8rem;color:var(--cyan);margin-bottom:.6rem}
-.tl-body{font-size:.82rem;color:rgba(240,240,255,.62);line-height:1.85}
+.tl-body{font-size:.82rem;color:var(--text-faint);line-height:1.85}
 
 /* ── CONTACT ─────────────────────────────────────────────── */
 #contact{display:flex;flex-direction:column;justify-content:center}
@@ -488,10 +702,10 @@ body::after{
   margin:1.5rem 0 1.25rem;
 }
 .contact-headline .outline{
-  -webkit-text-stroke:1.5px var(--cyan);color:transparent;
+  -webkit-text-stroke:1.5px var(--cyan);color:var(--outline-fill);
 }
 .contact-desc{
-  font-size:.9rem;color:rgba(240,240,255,.65);
+  font-size:.9rem;color:var(--text-faint);
   line-height:1.9;margin-bottom:2.5rem;max-width:460px;
 }
 .contact-email{
@@ -499,12 +713,12 @@ body::after{
   color:var(--white);
   display:inline-flex;align-items:center;gap:.75rem;
   padding:.9rem 1.75rem;
-  background:rgba(191,0,255,.12);
+  background:var(--accent-bg);
   border:1px solid var(--purple);
   transition:background .2s,transform .2s;
   letter-spacing:.02em;
 }
-.contact-email:hover{background:rgba(191,0,255,.25);transform:translateX(4px)}
+.contact-email:hover{background:var(--accent-bg-hover);transform:translateX(4px)}
 .contact-email i{color:var(--purple)}
 
 /* ── SECTION TITLE ───────────────────────────────────────── */
@@ -517,7 +731,7 @@ body::after{
   color:var(--white);
 }
 .sec-title .outline{
-  -webkit-text-stroke:1.5px var(--purple);color:transparent;
+  -webkit-text-stroke:1.5px var(--purple);color:var(--outline-fill);
 }
 
 /* ── LEGEND ──────────────────────────────────────────────── */
@@ -536,7 +750,7 @@ body::after{
 #modal-overlay{
   display:none;
   position:fixed;inset:0;z-index:200;
-  background:rgba(7,7,26,.85);
+  background:var(--modal-overlay);
   backdrop-filter:blur(8px);
   align-items:center;justify-content:center;
   padding:1.5rem;
@@ -586,7 +800,7 @@ body::after{
   padding:1.75rem 2rem;
   overflow-y:auto;
   font-size:.85rem;line-height:1.9;
-  color:rgba(240,240,255,.75);
+  color:var(--text-soft);
 }
 #modal-body::-webkit-scrollbar{width:4px}
 #modal-body::-webkit-scrollbar-thumb{background:var(--purple)}
@@ -597,35 +811,35 @@ body::after{
 }
 #modal-body p{margin-bottom:.85rem}
 #modal-body p:last-child{margin-bottom:0}
-#modal-body a{color:var(--cyan);border-bottom:1px solid rgba(0,255,229,.3);transition:border-color .2s}
+#modal-body a{color:var(--cyan);border-bottom:1px solid var(--cyan-border);transition:border-color .2s}
 #modal-body a:hover{border-color:var(--cyan)}
 .result-row{
   display:grid;grid-template-columns:1fr 1fr;gap:1rem;
   margin:1rem 0;
 }
 .result-box{
-  background:rgba(191,0,255,.06);
-  border:1px solid rgba(191,0,255,.2);
+  background:var(--surface-subtle);
+  border:1px solid var(--accent-border);
   padding:1rem;text-align:center;
 }
 .result-box .num{
   font-family:var(--font-disp);font-size:1.8rem;font-weight:700;
-  color:var(--cyan);
+  color:var(--result-num);
 }
 .result-box .sub{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
 .tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
-.tag-row span{font-family:var(--font-disp);font-size:.65rem;font-weight:500;padding:.25rem .6rem;background:rgba(191,0,255,.1);border:1px solid rgba(191,0,255,.25);color:var(--purple)}
+.tag-row span{font-family:var(--font-disp);font-size:.65rem;font-weight:500;padding:.25rem .6rem;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--purple)}
 .modal-link{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:var(--font-disp);font-size:.72rem;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;
-  color:var(--bg);background:var(--purple);
+  color:var(--on-accent);background:var(--purple);
   padding:.55rem 1.1rem;border:none !important;
   transition:background .2s;margin-top:.25rem;margin-right:.5rem;
 }
-.modal-link:hover{background:var(--cyan)}
+.modal-link:hover{background:var(--cyan);color:var(--on-accent-hover)}
 .feat-row{
-  background:rgba(14,14,40,.8);
+  background:var(--surface-card-strong);
   border:1px solid var(--border);
   padding:1rem 1.1rem;
   margin:.5rem 0;
@@ -652,7 +866,7 @@ body::after{
   .result-row{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){
-  .hero-name{font-size:3rem}
+  .hero-name{font-size:2.35rem}
   .ach-grid{grid-template-columns:1fr}
   .skills-grid{grid-template-columns:1fr}
 }
@@ -670,11 +884,21 @@ body::after{
     <a href="#hero"         class="nav-link" data-section="hero"><i class="fa-solid fa-house"></i> Home</a>
     <a href="#about"        class="nav-link" data-section="about"><i class="fa-solid fa-user"></i> About</a>
     <a href="#skills"       class="nav-link" data-section="skills"><i class="fa-solid fa-code"></i> Skills</a>
+    <a href="#qualifications" class="nav-link" data-section="qualifications"><i class="fa-solid fa-certificate"></i> Licenses</a>
     <a href="#research"     class="nav-link" data-section="research"><i class="fa-solid fa-satellite"></i> Research</a>
     <a href="#achievements" class="nav-link" data-section="achievements"><i class="fa-solid fa-award"></i> Achievements</a>
     <a href="#experience"   class="nav-link" data-section="experience"><i class="fa-solid fa-timeline"></i> Experience</a>
     <a href="#contact"      class="nav-link" data-section="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
   </nav>
+  <div class="theme-panel">
+    <label for="theme-select">Color Set</label>
+    <select id="theme-select" class="theme-select" aria-label="Color set">
+      <option value="cyber">Cyber Night</option>
+      <option value="navy">Navy Blue</option>
+      <option value="paper">Paper Light</option>
+      <option value="forest">Forest Green</option>
+    </select>
+  </div>
   <button id="lang-btn">JA / EN</button>
 </aside>
 
@@ -687,10 +911,20 @@ body::after{
   <a href="#hero"         class="nav-link m-link"><i class="fa-solid fa-house"></i> Home</a>
   <a href="#about"        class="nav-link m-link"><i class="fa-solid fa-user"></i> About</a>
   <a href="#skills"       class="nav-link m-link"><i class="fa-solid fa-code"></i> Skills</a>
+  <a href="#qualifications" class="nav-link m-link"><i class="fa-solid fa-certificate"></i> Licenses</a>
   <a href="#research"     class="nav-link m-link"><i class="fa-solid fa-satellite"></i> Research</a>
   <a href="#achievements" class="nav-link m-link"><i class="fa-solid fa-award"></i> Achievements</a>
   <a href="#experience"   class="nav-link m-link"><i class="fa-solid fa-timeline"></i> Experience</a>
   <a href="#contact"      class="nav-link m-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+  <div class="theme-panel">
+    <label for="theme-select-m">Color Set</label>
+    <select id="theme-select-m" class="theme-select" aria-label="Color set">
+      <option value="cyber">Cyber Night</option>
+      <option value="navy">Navy Blue</option>
+      <option value="paper">Paper Light</option>
+      <option value="forest">Forest Green</option>
+    </select>
+  </div>
   <button id="lang-btn-m" style="font-family:var(--font-disp);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--border);padding:.45rem 1rem;cursor:pointer;margin-top:1rem">JA / EN</button>
 </div>
 
@@ -698,33 +932,17 @@ body::after{
 
   <!-- HERO -->
   <section id="hero" class="section">
-    <div class="hero-eyebrow" id="hero-eyebrow">Hello, I'm</div>
     <h1 class="hero-name">
-      <span class="solid" id="hero-name-ja"></span><br>
-      <span class="outline" id="hero-name-en"></span>
+      <span class="solid" id="hero-name-ja"></span>
     </h1>
-    <div class="hero-en" id="hero-roman"></div>
     <div class="hero-title-tag" id="hero-title"></div>
     <p class="hero-desc" id="hero-desc"></p>
-    <a href="#research" class="hero-cta" id="hero-cta">
-      <i class="fa-solid fa-arrow-right"></i> <span id="hero-cta-label"></span>
-    </a>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">88<span style="font-size:1.8rem">%</span></div>
-        <div class="stat-label" id="stat1-label"></div>
-      </div>
-      <div>
-        <div class="stat-num">65<span style="font-size:1.8rem">%</span></div>
-        <div class="stat-label" id="stat2-label"></div>
-      </div>
-    </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="section reveal">
     <div class="sec-label" id="lbl-about"></div>
-    <h2 class="sec-title">ABOUT <span class="outline">ME</span></h2>
+    <h2 class="sec-title">PROFILE <span class="outline">OVERVIEW</span></h2>
     <div class="about-grid">
       <div class="about-text" id="about-text"></div>
       <div class="meta-list" id="meta-list"></div>
@@ -734,7 +952,7 @@ body::after{
   <!-- SKILLS -->
   <section id="skills" class="section reveal">
     <div class="sec-label" id="lbl-skills"></div>
-    <h2 class="sec-title">TECH <span class="outline">STACK</span></h2>
+    <h2 class="sec-title">SKILLS <span class="outline">& TOOLS</span></h2>
     <div class="legend">
       <div class="legend-item"><div class="dot-3"></div><span id="leg3"></span></div>
       <div class="legend-item"><div class="dot-2"></div><span id="leg2"></span></div>
@@ -743,24 +961,31 @@ body::after{
     <div class="skills-grid" id="skills-grid"></div>
   </section>
 
+  <!-- QUALIFICATIONS -->
+  <section id="qualifications" class="section reveal">
+    <div class="sec-label" id="lbl-qual"></div>
+    <h2 class="sec-title">LICENSES <span class="outline">& CERTS</span></h2>
+    <div class="skills-grid" id="qual-grid"></div>
+  </section>
+
   <!-- RESEARCH -->
   <section id="research" class="section reveal">
     <div class="sec-label" id="lbl-research"></div>
-    <h2 class="sec-title">RE<span class="outline">SEARCH</span></h2>
+    <h2 class="sec-title">RESEARCH <span class="outline">FOCUS</span></h2>
     <div style="margin-top:3rem" id="research-list"></div>
   </section>
 
   <!-- ACHIEVEMENTS -->
   <section id="achievements" class="section reveal">
     <div class="sec-label" id="lbl-ach"></div>
-    <h2 class="sec-title">ACHIEVE<span class="outline">MENTS</span></h2>
+    <h2 class="sec-title">OUTPUTS <span class="outline">& MEDIA</span></h2>
     <div class="ach-grid" id="ach-grid"></div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience" class="section reveal">
     <div class="sec-label" id="lbl-exp"></div>
-    <h2 class="sec-title">EXPERI<span class="outline">ENCE</span></h2>
+    <h2 class="sec-title">CAREER <span class="outline">TIMELINE</span></h2>
     <div class="timeline" id="timeline"></div>
   </section>
 
@@ -768,7 +993,7 @@ body::after{
   <section id="contact" class="section reveal">
     <div class="sec-label" id="lbl-contact"></div>
     <div class="contact-inner">
-      <h2 class="contact-headline">GET IN <br><span class="outline">TOUCH</span></h2>
+      <h2 class="contact-headline">CONTACT <br><span class="outline">ME</span></h2>
       <p class="contact-desc" id="contact-desc"></p>
       <a href="mailto:fujimoto.w.28@gmail.com" class="contact-email">
         <i class="fa-regular fa-envelope"></i>
@@ -799,6 +1024,13 @@ body::after{
 (function(){
   const c=document.getElementById('cosmos'),ctx=c.getContext('2d');
   let w,h,particles=[];
+  function hexToRgb(hex){
+    if(!hex||!hex.startsWith('#'))return null;
+    const v=hex.length===4?'#'+hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3]:hex;
+    const n=parseInt(v.slice(1),16);
+    if(Number.isNaN(n))return null;
+    return {r:(n>>16)&255,g:(n>>8)&255,b:n&255};
+  }
   function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;init()}
   function init(){
     particles=[];
@@ -811,12 +1043,15 @@ body::after{
   }
   function draw(){
     ctx.clearRect(0,0,w,h);
+    const styles=getComputedStyle(document.documentElement);
+    const primary=hexToRgb(styles.getPropertyValue('--purple').trim())||{r:191,g:0,b:255};
+    const secondary=hexToRgb(styles.getPropertyValue('--cyan').trim())||{r:0,g:255,b:229};
     particles.forEach(p=>{
       p.x+=p.vx;p.y+=p.vy;
       if(p.x<0)p.x=w;if(p.x>w)p.x=0;
       if(p.y<0)p.y=h;if(p.y>h)p.y=0;
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(191,0,255,${p.a*.5})`;ctx.fill();
+      ctx.fillStyle=`rgba(${primary.r},${primary.g},${primary.b},${p.a*.5})`;ctx.fill();
     });
     // connections
     for(let i=0;i<particles.length;i++){
@@ -827,7 +1062,7 @@ body::after{
           ctx.beginPath();
           ctx.moveTo(particles[i].x,particles[i].y);
           ctx.lineTo(particles[j].x,particles[j].y);
-          ctx.strokeStyle=`rgba(0,255,229,${(1-d/120)*.06})`;
+          ctx.strokeStyle=`rgba(${secondary.r},${secondary.g},${secondary.b},${(1-d/120)*.06})`;
           ctx.lineWidth=.5;ctx.stroke();
         }
       }
@@ -841,20 +1076,17 @@ body::after{
 /* ── DATA ────────────────────────────────────────────────── */
 const DATA={
 ja:{
-  heroName:'藤本 大樹',heroNameEn:'FUJIMOTO',heroRoman:'Daiki FUJIMOTO',
+  heroName:'藤本 大樹',
   heroTitle:'中央大学大学院 修士1年',
-  heroDesc:'ロボット工学と自律制御の研究者。IMUとエンコーダのセンサフュージョンによる独自相補フィルタで、月面群ロボットの位置推定誤差を最大88%削減。チームで高め合える環境で力を発揮します。',
-  heroCta:'研究を見る',
-  stat1:'下り坂誤差削減',stat2:'平面誤差削減(RMSE)',
-  lblAbout:'Who I Am',lblSkills:'技術スタック',lblResearch:'研究内容',
-  lblAch:'実績',lblExp:'経歴',lblContact:'連絡先',
+  heroDesc:'ロボット工学と自律制御の研究者。IMUとエンコーダを用いたセンサフュージョンにより、月面群ロボットの自律帰還と位置推定精度の改善に取り組んでいます。チームで高め合える環境で力を発揮します。',
+  lblAbout:'プロフィール',lblSkills:'技術・ツール',lblQual:'資格・認定',lblResearch:'研究内容',
+  lblAch:'実績・メディア',lblExp:'経歴',lblContact:'連絡先',
   leg3:'Advanced',leg2:'Intermediate',leg1:'Basic',
   about:[
     '中央大学大学院理工学研究科にて、月面溶岩チューブ探査を目指す小型群ロボット「RED」の自律制御を研究しています。',
-    '通信途絶時の自律帰還システムを自ら提案・開発。物理モデルに基づく独自の相補フィルタにより、砂地・坂道環境での位置推定誤差を大幅に削減しました。',
+    '通信途絶時の自律帰還システムを自ら提案・開発。物理モデルに基づく独自の相補フィルタにより、砂地・坂道環境での位置推定精度向上に取り組んでいます。',
     '競争より協調を重んじ、チームで一丸となって課題解決に取り組むことに最もやりがいを感じます。'
   ],
-  motto:'迷ったら、勇気がいる方を選ぶ。',
   meta:[
     {icon:'fa-graduation-cap',label:'所属',val:'中央大学大学院 理工学研究科'},
     {icon:'fa-rocket',label:'プロジェクト',val:'ムーンショット型研究開発事業'},
@@ -867,13 +1099,14 @@ ja:{
       {name:'C / C++',lv:2,note:''},
       {name:'MATLAB',lv:2,note:'シミュレーション・解析'},
       {name:'ROS',lv:1,note:'基礎'},
-      {name:'Shell Script',lv:1,note:''},
+      {name:'Dart',lv:2,note:'Flutterアプリ開発'},
     ]},
     {cat:'Hardware & Robotics',icon:'fa-microchip',items:[
       {name:'Raspberry Pi',lv:3,note:'REDロボット制御'},
       {name:'IMU / エンコーダ',lv:3,note:'センサフュージョン'},
       {name:'UWB測位',lv:2,note:'自己位置推定'},
       {name:'Arduino',lv:2,note:''},
+      {name:'Spresense',lv:2,note:'センサ実装・実験'},
       {name:'相補フィルタ設計',lv:3,note:'独自物理モデル'},
     ]},
     {cat:'Data & ML',icon:'fa-brain',items:[
@@ -881,19 +1114,25 @@ ja:{
       {name:'matplotlib',lv:3,note:'実験データ可視化'},
       {name:'機械学習（基礎）',lv:2,note:'scikit-learn'},
       {name:'時系列データ解析',lv:2,note:''},
-      {name:'Jupyter',lv:3,note:''},
     ]},
     {cat:'Tools',icon:'fa-toolbox',items:[
       {name:'Git / GitHub',lv:2,note:''},
       {name:'LaTeX',lv:2,note:''},
       {name:'Linux',lv:2,note:'Raspberry Pi OS / Ubuntu'},
+      {name:'Fusion 360',lv:2,note:'3D CAD・モデリング'},
     ]},
+  ],
+  qualifications:[
+    {title:'第一級陸上特殊無線技士',date:'2026年5月',desc:'陸上分野の無線設備の操作に関する国家資格。'},
+    {title:'第二級海上特殊無線技士',date:'2026年5月',desc:'海上分野の無線設備の操作に関する国家資格。'},
+    {title:'日本漢字能力検定二級',date:'2021年5月',desc:'語彙力・読解力・文章表現力を示す検定資格。'},
+    {title:'普通自動車第一種運転免許（AT限定）',date:'2024年9月',desc:'普通自動車の運転免許。AT限定。'},
   ],
   research:[{
     period:'2024年度〜 修士課程',
     org:'中央大学大学院 知能遠隔制御システム研究室（國井研）',
     title:'群ロボット通信途絶時の自律帰還システム開発',
-    desc:'月面溶岩チューブ探査群ロボット「RED」の通信途絶時自律帰還システムを設計・開発。IMU×エンコーダの独自相補フィルタにより砂地RMSE 65%削減・下り坂誤差88%削減を実現。',
+    desc:'月面溶岩チューブ探査群ロボット「RED」の通信途絶時自律帰還システムを設計・開発。IMU×エンコーダの独自相補フィルタにより、砂地や坂道での位置推定精度向上に取り組んでいます。',
     icon:'fa-satellite',
     details:{
       tag:'研究テーマ',
@@ -903,10 +1142,6 @@ ja:{
 <p>入り組んだ洞窟地形ではUWB測位が途絶するリスクがあり、位置を見失ったまま動けなくなることはミッション失敗に直結します。私はこの課題を自ら分析し、「通信途絶時の自律帰還システム」を研究テーマとして提案しました。</p>
 <h4>技術アプローチ</h4>
 <p>REDはIMUとエンコーダのみを搭載。砂地での車輪スリップを物理モデルとして定式化し、独自の相補フィルタを設計・実装。IMUとエンコーダをリアルタイムで融合・補正します。</p>
-<div class="result-row">
-  <div class="result-box"><div class="num">65%</div><div class="sub">平面RMSE削減<br>0.100m → 0.035m</div></div>
-  <div class="result-box"><div class="num">88%</div><div class="sub">下り坂誤差削減<br>0.333m → 0.040m</div></div>
-</div>
 <h4>実験環境</h4>
 <p>週6日の大学内実験に加え、JAXA相模原実験棟での大規模砂地実験を実施。設計・実装・実験・評価まで一貫して担当しました。</p>
 <a href="https://moonshot.r.chuo-u.ac.jp/kunii/" target="_blank" rel="noopener" class="modal-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> ムーンショットプロジェクト</a>
@@ -921,19 +1156,18 @@ ja:{
 </div>`},
     {date:'2026年1〜2月',title:'NHK-BS「フロンティア」 出演',summary:'「日本発 月面ロボット最前線」にて取材・出演。ロボット操作および研究説明を担当。',
      details:`<p>NHK-BS「フロンティア」の「日本発 月面ロボット最前線」（2026年1〜2月放送）にて、研究内容とロボット実演が紹介されました。取材陣への説明・操作を担当し映像にも出演しています。</p>`},
-    {date:'2026年1月',title:'SPEXA / ISIEX 国際宇宙展 出展',summary:'東京ビッグサイトでの国際宇宙展にて研究室代表としてブース説明を担当。',
-     details:`<p>国際宇宙ビジネス展「SPEXA」および2026国際宇宙産業展「ISIEX」（東京ビッグサイト）に研究室代表として出展。宇宙関連企業・研究機関の来場者に対してREDの技術説明を担当しました。</p>`},
+    {date:'2026年5月',title:'SPEXA 国際宇宙ビジネス展 出展',summary:'東京ビッグサイトでの宇宙ビジネス展にて、研究室代表としてブース説明を担当。',
+     details:`<p>国際宇宙ビジネス展「SPEXA」（東京ビッグサイト）に研究室代表として出展。宇宙関連企業・研究機関の来場者に対してREDの技術説明を担当しました。</p>`},
+    {date:'2026年1月',title:'ISIEX 国際宇宙産業展 出展',summary:'東京ビッグサイトでの国際宇宙産業展にて、REDの技術説明を担当。',
+     details:`<p>2026国際宇宙産業展「ISIEX」（東京ビッグサイト）に出展し、月面探査ロボットREDの技術概要や研究内容を来場者へ説明しました。</p>`},
     {date:'2025年〜',title:'JAXA相模原実験棟での実証実験',summary:'月面環境を模した大規模砂地での実機検証を実施。週6日の実験サイクルで提案手法の有効性を実証。',
-     details:`<p>JAXA相模原キャンパスの探査実験棟にて、月面軟弱地盤を模した大規模砂地環境での実機検証を実施。設計→実装→実験→評価のサイクルを繰り返し、提案手法の有効性を実証しました。</p>
-<div class="result-row">
-<div class="result-box"><div class="num">6</div><div class="sub">days/week<br>実験頻度</div></div>
-<div class="result-box"><div class="num">88%</div><div class="sub">downhill<br>誤差削減率</div></div>
-</div>`},
+     details:`<p>JAXA相模原キャンパスの探査実験棟にて、月面軟弱地盤を模した大規模砂地環境での実機検証を実施。設計→実装→実験→評価のサイクルを繰り返し、提案手法の有効性を実証しました。</p>`},
   ],
   timeline:[
     {year:'〜2023年3月',title:'中央大学 理工学部',sub:'電気電子情報通信工学科',body:'電気・電子・情報通信の分野を幅広く学ぶ。PythonとRaspberry Piを用いたロボット制御の基礎を習得。'},
     {year:'2023年4月〜',title:'中央大学大学院 理工学研究科',sub:'電気電子情報通信工学専攻 修士1年（國井研究室）',body:'ムーンショット型研究開発事業に参画。群ロボットREDの通信途絶時自律帰還システムを自ら提案・開発。JAXA・産業技術総合研究所・東京農工大学との共同研究に従事。'},
-    {year:'2026年1月',title:'国際宇宙展 SPEXA / ISIEX 出展',sub:'東京ビッグサイト',body:'研究室代表としてブース出展・技術説明を担当。'},
+    {year:'2026年1月',title:'ISIEX 国際宇宙産業展 出展',sub:'東京ビッグサイト',body:'月面探査ロボットREDの研究内容と技術概要について、来場者への説明を担当。'},
+    {year:'2026年5月',title:'SPEXA 国際宇宙ビジネス展 出展',sub:'東京ビッグサイト',body:'研究室代表としてブース出展・技術説明を担当。'},
     {year:'2026年1〜2月',title:'NHK-BS「フロンティア」 出演',sub:'「日本発 月面ロボット最前線」',body:'取材対応・ロボット操作を担当し全国放送に出演。'},
     {year:'2026年5月',title:'BS日テレ「ガリレオX」 出演',sub:'「小型群ロボット、月へ」',body:'研究特集回に出演、研究内容が全国放送された。'},
   ],
@@ -941,20 +1175,17 @@ ja:{
   contactBtn:'メールを送る',
 },
 en:{
-  heroName:'Daiki FUJIMOTO',heroNameEn:'FUJIMOTO',heroRoman:'Daiki FUJIMOTO',
+  heroName:'Daiki FUJIMOTO',
   heroTitle:'Master\'s Student — Chuo University',
-  heroDesc:'Robotics researcher focused on autonomous control and sensor fusion. Designed a custom complementary filter that slashes position estimation error by up to 88% for lunar swarm robots operating on loose terrain.',
-  heroCta:'View Research',
-  stat1:'Error Reduction (Slope)',stat2:'RMSE Reduction (Flat)',
-  lblAbout:'Who I Am',lblSkills:'Tech Stack',lblResearch:'Research',
-  lblAch:'Achievements',lblExp:'Experience',lblContact:'Contact',
+  heroDesc:'Robotics researcher focused on autonomous control and sensor fusion. Working on autonomous return and position-estimation improvement for lunar swarm robots using IMU and encoder sensor fusion.',
+  lblAbout:'Profile',lblSkills:'Skills & Tools',lblQual:'Licenses & Certifications',lblResearch:'Research',
+  lblAch:'Outputs & Media',lblExp:'Experience',lblContact:'Contact',
   leg3:'Advanced',leg2:'Intermediate',leg1:'Basic',
   about:[
     'Graduate researcher at Chuo University Graduate School of Science and Engineering, working on autonomous control of the small swarm robot "RED" targeting lunar lava tube exploration.',
-    'I proposed and independently developed an autonomous return system for communication-loss scenarios, implementing a custom complementary filter grounded in a physical slip model — achieving up to 88% error reduction on slopes.',
+    'I proposed and independently developed an autonomous return system for communication-loss scenarios, implementing a custom complementary filter grounded in a physical slip model for loose terrain and slopes.',
     'I thrive in collaborative, psychologically safe environments where the whole team grows together.'
   ],
-  motto:'When in doubt, choose the path that takes courage.',
   meta:[
     {icon:'fa-graduation-cap',label:'Affiliation',val:'Chuo Univ. Graduate School of Sci. & Eng.'},
     {icon:'fa-rocket',label:'Project',val:'Moonshot R&D Program (JAXA Collaboration)'},
@@ -967,13 +1198,14 @@ en:{
       {name:'C / C++',lv:2,note:''},
       {name:'MATLAB',lv:2,note:'Simulation & analysis'},
       {name:'ROS',lv:1,note:'Basics'},
-      {name:'Shell Script',lv:1,note:''},
+      {name:'Dart',lv:2,note:'Flutter app development'},
     ]},
     {cat:'Hardware & Robotics',icon:'fa-microchip',items:[
       {name:'Raspberry Pi',lv:3,note:'RED robot control'},
       {name:'IMU / Encoder',lv:3,note:'Sensor fusion'},
       {name:'UWB Positioning',lv:2,note:'Self-localization'},
       {name:'Arduino',lv:2,note:''},
+      {name:'Spresense',lv:2,note:'Sensor implementation & testing'},
       {name:'Complementary Filter',lv:3,note:'Custom physical model'},
     ]},
     {cat:'Data & ML',icon:'fa-brain',items:[
@@ -981,19 +1213,25 @@ en:{
       {name:'matplotlib',lv:3,note:'Experimental data visualization'},
       {name:'Machine Learning',lv:2,note:'scikit-learn basics'},
       {name:'Time-Series Analysis',lv:2,note:''},
-      {name:'Jupyter',lv:3,note:''},
     ]},
     {cat:'Tools',icon:'fa-toolbox',items:[
       {name:'Git / GitHub',lv:2,note:''},
       {name:'LaTeX',lv:2,note:''},
       {name:'Linux',lv:2,note:'Raspberry Pi OS / Ubuntu'},
+      {name:'Fusion 360',lv:2,note:'3D CAD / modeling'},
     ]},
+  ],
+  qualifications:[
+    {title:'First-Class On-The-Ground Special Radio Operator',date:'May 2026',desc:'Japanese national qualification for operating designated land radio equipment.'},
+    {title:'Second-Class Maritime Special Radio Operator',date:'May 2026',desc:'Japanese national qualification for operating designated maritime radio equipment.'},
+    {title:'Japan Kanji Aptitude Test Grade 2',date:'May 2021',desc:'Certification demonstrating Japanese vocabulary, reading, and writing proficiency.'},
+    {title:'Ordinary Vehicle Driver’s License (AT only)',date:'September 2024',desc:'Japanese ordinary vehicle driver’s license, automatic-transmission limited.'},
   ],
   research:[{
     period:'FY2024– Master\'s Program',
     org:'Chuo Univ. — Intelligent Remote Control Systems Lab (Kunii Lab)',
     title:'Autonomous Return System for Swarm Robots on Communication Loss',
-    desc:'Designed a custom complementary filter for the swarm robot RED, fusing IMU and encoder data to achieve 65% RMSE reduction on flat terrain and 88% mean error reduction on slopes.',
+    desc:'Designed a custom complementary filter for the swarm robot RED, fusing IMU and encoder data to improve position estimation on flat terrain and slopes.',
     icon:'fa-satellite',
     details:{
       tag:'Research Theme',
@@ -1003,10 +1241,6 @@ en:{
 <p>In complex cave terrain, UWB positioning may be lost at any time. A robot that cannot locate itself is a mission failure. I identified this gap and proposed the autonomous return system as my research theme.</p>
 <h4>Technical Approach</h4>
 <p>RED carries only an IMU and encoder. I formalized wheel slip characteristics as a physical model and derived gains for a custom complementary filter that fuses both sensors in real time.</p>
-<div class="result-row">
-  <div class="result-box"><div class="num">65%</div><div class="sub">Flat RMSE<br>0.100m → 0.035m</div></div>
-  <div class="result-box"><div class="num">88%</div><div class="sub">Slope Mean Error<br>0.333m → 0.040m</div></div>
-</div>
 <h4>Experimental Setup</h4>
 <p>Validated in the lab 6 days/week and at the JAXA Sagamihara experimental building (large-scale sand environment). I handled design, implementation, testing, and evaluation end-to-end.</p>
 <a href="https://moonshot.r.chuo-u.ac.jp/kunii/" target="_blank" rel="noopener" class="modal-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Moonshot Project</a>
@@ -1021,25 +1255,33 @@ en:{
 </div>`},
     {date:'Jan–Feb 2026',title:'NHK-BS "Frontiers" TV Appearance',summary:'"Japan\'s Frontier of Lunar Robots" — handled robot operation and technical explanation for the filming crew.',
      details:`<p>The NHK-BS program "Frontiers" (Jan–Feb 2026) "Japan's Frontier of Lunar Robots" featured the research. I handled robot operation and explanation during filming and appeared in the broadcast.</p>`},
-    {date:'Jan 2026',title:'SPEXA / ISIEX International Space Exhibition',summary:'Represented the lab at Tokyo Big Sight; delivered booth presentations on RED technology to space industry visitors.',
-     details:`<p>Participated as lab representative at SPEXA and ISIEX (Tokyo Big Sight). Delivered technical presentations on swarm robot RED to space industry professionals and researchers.</p>`},
-    {date:'2025–',title:'JAXA Sagamihara Experimental Facility Testing',summary:'Conducted physical validation in large-scale sand terrain simulating lunar soft ground; achieved 88% error reduction on slopes.',
-     details:`<p>Validated the proposed method at JAXA's exploration experimental building in Sagamihara — a large sand environment that simulates lunar soft ground — in addition to daily university lab experiments.</p>
-<div class="result-row">
-<div class="result-box"><div class="num">6</div><div class="sub">days/week<br>experiment rate</div></div>
-<div class="result-box"><div class="num">88%</div><div class="sub">downhill<br>error reduction</div></div>
-</div>`},
+    {date:'May 2026',title:'SPEXA Space Business Exhibition',summary:'Represented the lab at Tokyo Big Sight and delivered booth presentations on RED technology.',
+     details:`<p>Participated as a lab representative at SPEXA (Tokyo Big Sight). Delivered technical presentations on the swarm robot RED to space industry professionals and researchers.</p>`},
+    {date:'January 2026',title:'ISIEX International Space Industry Exhibition',summary:'Exhibited at Tokyo Big Sight and explained the RED lunar exploration robot research to visitors.',
+     details:`<p>Participated in ISIEX 2026 (Tokyo Big Sight) and explained the technical concept and research background of the lunar exploration robot RED to visitors.</p>`},
+    {date:'2025–',title:'JAXA Sagamihara Experimental Facility Testing',summary:'Conducted physical validation in large-scale sand terrain simulating lunar soft ground.',
+     details:`<p>Validated the proposed method at JAXA's exploration experimental building in Sagamihara — a large sand environment that simulates lunar soft ground — in addition to daily university lab experiments.</p>`},
   ],
   timeline:[
     {year:'–Mar 2023',title:'Chuo University, Faculty of Science and Engineering',sub:'Dept. of Electrical, Electronic, and Communication Engineering',body:'Studied electrical, electronic, and information communication engineering. Acquired foundations in robot control using Python and Raspberry Pi.'},
     {year:'Apr 2023–',title:'Chuo University Graduate School of Science and Engineering',sub:'Dept. of EE & CE — Kunii Lab (M1)',body:'Participating in the Moonshot R&D Program. Proposed and developed the autonomous return system for RED. Joint research with JAXA, AIST, and Tokyo University of Agriculture and Technology.'},
-    {year:'Jan 2026',title:'SPEXA / ISIEX International Space Exhibition',sub:'Tokyo Big Sight',body:'Lab representative; handled booth presentation for RED technology.'},
+    {year:'January 2026',title:'ISIEX International Space Industry Exhibition',sub:'Tokyo Big Sight',body:'Explained the research background and technical concept of the lunar exploration robot RED to visitors.'},
+    {year:'May 2026',title:'SPEXA Space Business Exhibition',sub:'Tokyo Big Sight',body:'Lab representative; handled booth presentations on RED technology.'},
     {year:'Jan–Feb 2026',title:'NHK-BS "Frontiers" Filming & Broadcast',sub:'"Japan\'s Frontier of Lunar Robots"',body:'Handled robot operation and explanation; appeared in nationwide broadcast.'},
     {year:'May 2026',title:'BS NTV "Galileo X" Broadcast',sub:'"Small Swarm Robots to the Moon"',body:'Research and experimental footage featured in a special space robotics program.'},
   ],
   contactDesc:'Feel free to reach out about research topics, technical discussions, or collaboration opportunities.',
   contactBtn:'Send Email',
 }};
+
+/* ── THEME ───────────────────────────────────────────────── */
+const THEMES=['cyber','navy','paper','forest'];
+function applyTheme(theme){
+  const safeTheme=THEMES.includes(theme)?theme:'cyber';
+  document.documentElement.dataset.theme=safeTheme;
+  try{localStorage.setItem('portfolio-theme',safeTheme);}catch(e){}
+  document.querySelectorAll('#theme-select,#theme-select-m').forEach(sel=>{sel.value=safeTheme;});
+}
 
 /* ── RENDER ──────────────────────────────────────────────── */
 let lang='ja';
@@ -1051,17 +1293,13 @@ function render(l){
 
   // Hero
   t('hero-name-ja', d.heroName);
-  t('hero-name-en', d.heroNameEn);
-  t('hero-roman', d.heroRoman);
   t('hero-title', d.heroTitle);
   t('hero-desc', d.heroDesc);
-  t('hero-cta-label', d.heroCta);
-  t('stat1-label', d.stat1);
-  t('stat2-label', d.stat2);
 
   // Section labels
   t('lbl-about', d.lblAbout);
   t('lbl-skills', d.lblSkills);
+  t('lbl-qual', d.lblQual);
   t('lbl-research', d.lblResearch);
   t('lbl-ach', d.lblAch);
   t('lbl-exp', d.lblExp);
@@ -1070,8 +1308,7 @@ function render(l){
 
   // About
   const aboutEl=document.getElementById('about-text');
-  aboutEl.innerHTML=d.about.map(p=>`<p>${p}</p>`).join('')
-    +`<blockquote class="motto">${d.motto}</blockquote>`;
+  aboutEl.innerHTML=d.about.map(p=>`<p>${p}</p>`).join('');
   const metaEl=document.getElementById('meta-list');
   metaEl.innerHTML=d.meta.map(m=>`
     <div class="meta-item">
@@ -1093,6 +1330,20 @@ function render(l){
           ${item.note?`<span class="stag-note">${item.note}</span>`:''}
         </div>`).join('')}
       </div>
+    </div>`).join('');
+
+
+  // Qualifications
+  document.getElementById('qual-grid').innerHTML=d.qualifications.map(q=>`
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-card-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div>
+          <div class="skill-card-cat">${q.title}</div>
+          <span class="stag-note">${q.date}</span>
+        </div>
+      </div>
+      <p class="research-desc">${q.desc}</p>
     </div>`).join('');
 
   // Research
@@ -1156,8 +1407,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   // lang detect
   const bl=navigator.language||'';
   if(!bl.startsWith('ja'))lang='en';
+  const savedTheme=(()=>{try{return localStorage.getItem('portfolio-theme')||'cyber';}catch(e){return 'cyber';}})();
+  applyTheme(savedTheme);
   render(lang);
 
+  document.querySelectorAll('#theme-select,#theme-select-m').forEach(sel=>{
+    sel.addEventListener('change',e=>applyTheme(e.target.value));
+  });
   document.getElementById('lang-btn').addEventListener('click',()=>{render(lang==='ja'?'en':'ja');});
   const langBtnM=document.getElementById('lang-btn-m');
   if(langBtnM)langBtnM.addEventListener('click',()=>{render(lang==='ja'?'en':'ja');});
