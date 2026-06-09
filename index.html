@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | 藤本 大樹</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root{
+  --bg:        #07071a;
+  --surface:   #0e0e28;
+  --border:    rgba(191,0,255,.25);
+  --purple:    #bf00ff;
+  --cyan:      #00ffe5;
+  --pink:      #ff2d7a;
+  --yellow:    #ffe600;
+  --white:     #f0f0ff;
+  --muted:     #7a7a9a;
+  --nav-w:     220px;
+  --font-disp: 'Space Grotesk', sans-serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+body.no-scroll{overflow:hidden}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* ── CANVAS BG ───────────────────────────────────────────── */
+#cosmos{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── GRAIN OVERLAY ───────────────────────────────────────── */
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:.5;
+}
+
+/* ── LEFT NAV ────────────────────────────────────────────── */
+#sidebar{
+  position:fixed;left:0;top:0;
+  width:var(--nav-w);height:100vh;
+  z-index:100;
+  display:flex;flex-direction:column;
+  padding:2.5rem 1.5rem;
+  border-right:1px solid var(--border);
+  background:rgba(7,7,26,.85);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#sidebar .logo{
+  font-family:var(--font-disp);
+  font-size:1.4rem;font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--white);
+  margin-bottom:2.5rem;
+}
+#sidebar .logo span{color:var(--purple)}
+#sidebar nav{display:flex;flex-direction:column;gap:.25rem;flex:1}
+.nav-link{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.6rem .75rem;
+  border-radius:6px;
+  font-family:var(--font-disp);
+  font-size:.78rem;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);
+  transition:color .2s,background .2s;
+  position:relative;
+}
+.nav-link i{font-size:.8rem;width:1rem;text-align:center}
+.nav-link::before{
+  content:'';
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:2px;height:0;background:var(--purple);border-radius:2px;
+  transition:height .2s;
+}
+.nav-link:hover,.nav-link.active{color:var(--white);background:rgba(191,0,255,.08)}
+.nav-link:hover::before,.nav-link.active::before{height:70%}
+
+#lang-btn{
+  margin-top:auto;
+  font-family:var(--font-disp);font-size:.7rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+  background:none;border:1px solid var(--border);
+  padding:.45rem .75rem;border-radius:4px;
+  cursor:pointer;transition:color .2s,border-color .2s;
+  width:100%;text-align:center;
+}
+#lang-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* ── MOBILE TOP BAR ──────────────────────────────────────── */
+#topbar{
+  display:none;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:.75rem 1.25rem;
+  background:rgba(7,7,26,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  align-items:center;justify-content:space-between;
+}
+#topbar .logo{font-family:var(--font-disp);font-weight:700;font-size:1.1rem}
+#topbar .logo span{color:var(--purple)}
+#hamburger{background:none;border:none;color:var(--white);font-size:1.3rem;cursor:pointer}
+
+#mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:99;
+  background:rgba(7,7,26,.97);
+  flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  padding-top:4rem;
+}
+#mobile-menu .nav-link{font-size:1rem;justify-content:center}
+#mobile-menu.open{display:flex}
+
+/* ── MAIN LAYOUT ─────────────────────────────────────────── */
+#main{
+  margin-left:var(--nav-w);
+  position:relative;z-index:2;
+}
+
+/* ── SECTION BASE ────────────────────────────────────────── */
+.section{
+  min-height:100vh;
+  padding:7rem 4rem 5rem;
+  position:relative;
+}
+.section::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+/* ── SECTION LABEL ───────────────────────────────────────── */
+.sec-label{
+  font-family:var(--font-disp);
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--purple);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── HERO ────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem;
+  overflow:hidden;
+}
+.hero-eyebrow{
+  font-family:var(--font-disp);
+  font-size:.7rem;font-weight:500;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:1.5rem;
+}
+.hero-name{
+  font-family:var(--font-disp);
+  font-size:clamp(3.5rem,9vw,8rem);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-bottom:1rem;
+}
+.hero-name .outline{
+  -webkit-text-stroke:2px var(--purple);
+  color:transparent;
+}
+.hero-name .solid{color:var(--white)}
+.hero-en{
+  font-family:var(--font-disp);
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  color:var(--muted);font-weight:400;
+  letter-spacing:.08em;
+  margin-bottom:2rem;
+}
+.hero-title-tag{
+  display:inline-block;
+  font-family:var(--font-disp);font-size:.85rem;font-weight:500;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:.35rem 1rem;border-radius:2px;
+  margin-bottom:1.5rem;
+  letter-spacing:.04em;
+}
+.hero-desc{
+  max-width:540px;
+  font-size:.95rem;
+  color:rgba(240,240,255,.7);
+  line-height:1.9;
+  margin-bottom:3rem;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-disp);font-size:.8rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bg);
+  background:var(--purple);
+  padding:.75rem 1.75rem;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:background .2s,transform .2s;
+}
+.hero-cta:hover{background:var(--cyan);transform:translateX(4px)}
+
+.hero-stats{
+  position:absolute;right:4rem;bottom:4rem;
+  display:flex;flex-direction:column;gap:1.5rem;
+  text-align:right;
+}
+.stat-num{
+  font-family:var(--font-disp);
+  font-size:2.8rem;font-weight:700;
+  line-height:1;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-top:.2rem;
+}
+
+/* ── ABOUT ───────────────────────────────────────────────── */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  margin-top:3rem;
+}
+.about-text p{
+  color:rgba(240,240,255,.75);
+  line-height:1.95;
+  margin-bottom:1.2rem;
+}
+.about-text p:last-child{margin-bottom:0}
+.motto{
+  font-family:var(--font-disp);
+  font-size:1.15rem;font-weight:700;
+  color:var(--white);
+  border-left:3px solid var(--pink);
+  padding-left:1.25rem;
+  margin:2rem 0;
+  line-height:1.6;
+}
+.meta-list{display:flex;flex-direction:column;gap:1rem}
+.meta-item{
+  display:flex;align-items:flex-start;gap:.9rem;
+  padding:1rem 1.25rem;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:rgba(191,0,255,.03);
+  transition:border-color .2s,background .2s;
+}
+.meta-item:hover{border-color:var(--purple);background:rgba(191,0,255,.07)}
+.meta-icon{
+  width:2rem;height:2rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:.85rem;
+  color:var(--cyan);
+  border:1px solid rgba(0,255,229,.3);
+  border-radius:3px;
+}
+.meta-body .label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.meta-body .val{font-size:.85rem;color:var(--white);font-weight:500}
+
+/* ── SKILLS ──────────────────────────────────────────────── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.skill-card{
+  border:1px solid var(--border);
+  background:rgba(14,14,40,.7);
+  padding:1.5rem;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.skill-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.skill-card:hover{border-color:var(--purple);transform:translateY(-3px)}
+.skill-card:hover::after{transform:scaleX(1)}
+.skill-card-head{
+  display:flex;align-items:center;gap:.75rem;
+  margin-bottom:1.25rem;
+}
+.skill-card-icon{
+  font-size:.9rem;color:var(--purple);
+  width:2rem;height:2rem;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(191,0,255,.1);
+  border:1px solid rgba(191,0,255,.25);
+  border-radius:3px;
+  flex-shrink:0;
+}
+.skill-card-cat{
+  font-family:var(--font-disp);font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--white);
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.stag{
+  font-family:var(--font-disp);font-size:.65rem;font-weight:500;
+  letter-spacing:.04em;padding:.3rem .65rem;border-radius:2px;
+}
+.stag-3{background:rgba(191,0,255,.15);color:var(--purple);border:1px solid rgba(191,0,255,.3)}
+.stag-2{background:rgba(0,255,229,.08);color:var(--cyan);border:1px solid rgba(0,255,229,.2)}
+.stag-1{background:rgba(255,230,0,.06);color:var(--yellow);border:1px solid rgba(255,230,0,.15)}
+.stag-note{font-size:.6rem;color:var(--muted);display:block;margin-top:.1rem}
+
+/* ── RESEARCH ────────────────────────────────────────────── */
+.research-card{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:2rem;
+  padding:2rem 2.5rem;
+  border:1px solid var(--border);
+  background:rgba(14,14,40,.6);
+  cursor:pointer;
+  transition:border-color .25s,background .25s;
+  margin-bottom:1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.research-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(180deg,var(--purple),var(--cyan));
+  transform:scaleY(0);transform-origin:top;
+  transition:transform .3s;
+}
+.research-card:hover{border-color:rgba(191,0,255,.5);background:rgba(191,0,255,.04)}
+.research-card:hover::before{transform:scaleY(1)}
+.research-icon-wrap{
+  width:3.5rem;height:3.5rem;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  font-size:1.4rem;
+  color:var(--purple);
+  flex-shrink:0;
+  background:rgba(191,0,255,.05);
+  transition:border-color .25s,color .25s;
+}
+.research-card:hover .research-icon-wrap{border-color:var(--purple);color:var(--cyan)}
+.research-period{
+  font-family:var(--font-disp);font-size:.65rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--purple);margin-bottom:.4rem;
+}
+.research-org{font-size:.75rem;color:var(--muted);margin-bottom:.6rem}
+.research-title{
+  font-family:var(--font-disp);font-size:1.1rem;font-weight:700;
+  color:var(--white);margin-bottom:.75rem;line-height:1.4;
+}
+.research-desc{font-size:.85rem;color:rgba(240,240,255,.65);line-height:1.8}
+.research-more{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:.9rem;
+  font-family:var(--font-disp);font-size:.7rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--cyan);
+  transition:gap .2s;
+}
+.research-card:hover .research-more{gap:.7rem}
+
+/* ── ACHIEVEMENTS ────────────────────────────────────────── */
+.ach-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.ach-card{
+  border:1px solid var(--border);
+  background:rgba(14,14,40,.65);
+  padding:1.75rem;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.ach-card:hover{border-color:var(--pink);transform:translateY(-3px)}
+.ach-date{
+  font-family:var(--font-disp);font-size:.62rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pink);margin-bottom:.75rem;
+}
+.ach-title{
+  font-family:var(--font-disp);font-size:.95rem;font-weight:700;
+  color:var(--white);margin-bottom:.65rem;line-height:1.45;
+}
+.ach-summary{font-size:.8rem;color:rgba(240,240,255,.6);line-height:1.75;margin-bottom:1rem}
+.ach-arrow{
+  font-family:var(--font-disp);font-size:.65rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pink);
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.ach-corner{
+  position:absolute;top:0;right:0;
+  width:0;height:0;
+  border-style:solid;
+  border-width:0 2.5rem 2.5rem 0;
+  border-color:transparent var(--pink) transparent transparent;
+  opacity:.25;
+  transition:opacity .25s;
+}
+.ach-card:hover .ach-corner{opacity:.6}
+
+/* ── EXPERIENCE / TIMELINE ───────────────────────────────── */
+.timeline{
+  position:relative;
+  padding-left:2.5rem;
+  margin-top:3rem;
+}
+.timeline::before{
+  content:'';
+  position:absolute;left:0;top:.5rem;bottom:0;
+  width:1px;
+  background:linear-gradient(180deg,var(--purple),var(--cyan),transparent);
+}
+.tl-item{
+  position:relative;
+  padding-bottom:3rem;
+}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{
+  position:absolute;left:-2.5rem;top:.4rem;
+  width:10px;height:10px;
+  background:var(--bg);
+  border:2px solid var(--purple);
+  border-radius:50%;
+  transform:translateX(-4px);
+  transition:background .2s,border-color .2s;
+}
+.tl-item:hover .tl-dot{background:var(--purple)}
+.tl-year{
+  font-family:var(--font-disp);font-size:.65rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--purple);margin-bottom:.4rem;
+}
+.tl-title{
+  font-family:var(--font-disp);font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:.2rem;
+}
+.tl-sub{font-size:.8rem;color:var(--cyan);margin-bottom:.6rem}
+.tl-body{font-size:.82rem;color:rgba(240,240,255,.62);line-height:1.85}
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+#contact{display:flex;flex-direction:column;justify-content:center}
+.contact-inner{
+  max-width:600px;
+}
+.contact-headline{
+  font-family:var(--font-disp);
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-.02em;
+  margin:1.5rem 0 1.25rem;
+}
+.contact-headline .outline{
+  -webkit-text-stroke:1.5px var(--cyan);color:transparent;
+}
+.contact-desc{
+  font-size:.9rem;color:rgba(240,240,255,.65);
+  line-height:1.9;margin-bottom:2.5rem;max-width:460px;
+}
+.contact-email{
+  font-family:var(--font-disp);font-size:1rem;font-weight:700;
+  color:var(--white);
+  display:inline-flex;align-items:center;gap:.75rem;
+  padding:.9rem 1.75rem;
+  background:rgba(191,0,255,.12);
+  border:1px solid var(--purple);
+  transition:background .2s,transform .2s;
+  letter-spacing:.02em;
+}
+.contact-email:hover{background:rgba(191,0,255,.25);transform:translateX(4px)}
+.contact-email i{color:var(--purple)}
+
+/* ── SECTION TITLE ───────────────────────────────────────── */
+.sec-title{
+  font-family:var(--font-disp);
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.02em;
+  color:var(--white);
+}
+.sec-title .outline{
+  -webkit-text-stroke:1.5px var(--purple);color:transparent;
+}
+
+/* ── LEGEND ──────────────────────────────────────────────── */
+.legend{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  margin-top:1.25rem;
+  font-family:var(--font-disp);font-size:.65rem;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.legend-item{display:flex;align-items:center;gap:.4rem;color:var(--muted)}
+.dot-3{width:7px;height:7px;border-radius:50%;background:var(--purple)}
+.dot-2{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.dot-1{width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+#modal-overlay{
+  display:none;
+  position:fixed;inset:0;z-index:200;
+  background:rgba(7,7,26,.85);
+  backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;
+  padding:1.5rem;
+}
+#modal-overlay.open{display:flex}
+#modal-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  width:100%;max-width:680px;
+  max-height:88vh;
+  display:flex;flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#modal-box::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
+}
+#modal-head{
+  padding:1.75rem 2rem 1.25rem;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+#modal-tag{
+  font-family:var(--font-disp);font-size:.6rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--purple);margin-bottom:.5rem;
+}
+#modal-title-el{
+  font-family:var(--font-disp);font-size:1.3rem;font-weight:700;
+  color:var(--white);line-height:1.35;
+}
+#modal-close{
+  position:absolute;top:1.25rem;right:1.25rem;
+  background:none;border:1px solid var(--border);
+  color:var(--muted);width:2rem;height:2rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;
+  transition:color .2s,border-color .2s;
+}
+#modal-close:hover{color:var(--pink);border-color:var(--pink)}
+#modal-body{
+  padding:1.75rem 2rem;
+  overflow-y:auto;
+  font-size:.85rem;line-height:1.9;
+  color:rgba(240,240,255,.75);
+}
+#modal-body::-webkit-scrollbar{width:4px}
+#modal-body::-webkit-scrollbar-thumb{background:var(--purple)}
+#modal-body h4{
+  font-family:var(--font-disp);font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--cyan);margin:1.5rem 0 .6rem;
+}
+#modal-body p{margin-bottom:.85rem}
+#modal-body p:last-child{margin-bottom:0}
+#modal-body a{color:var(--cyan);border-bottom:1px solid rgba(0,255,229,.3);transition:border-color .2s}
+#modal-body a:hover{border-color:var(--cyan)}
+.result-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  margin:1rem 0;
+}
+.result-box{
+  background:rgba(191,0,255,.06);
+  border:1px solid rgba(191,0,255,.2);
+  padding:1rem;text-align:center;
+}
+.result-box .num{
+  font-family:var(--font-disp);font-size:1.8rem;font-weight:700;
+  color:var(--cyan);
+}
+.result-box .sub{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+.tag-row span{font-family:var(--font-disp);font-size:.65rem;font-weight:500;padding:.25rem .6rem;background:rgba(191,0,255,.1);border:1px solid rgba(191,0,255,.25);color:var(--purple)}
+.modal-link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--font-disp);font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--bg);background:var(--purple);
+  padding:.55rem 1.1rem;border:none !important;
+  transition:background .2s;margin-top:.25rem;margin-right:.5rem;
+}
+.modal-link:hover{background:var(--cyan)}
+.feat-row{
+  background:rgba(14,14,40,.8);
+  border:1px solid var(--border);
+  padding:1rem 1.1rem;
+  margin:.5rem 0;
+  display:flex;flex-direction:column;gap:.2rem;
+}
+.feat-row strong{font-family:var(--font-disp);font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--white)}
+
+/* ── SCROLL FADE ─────────────────────────────────────────── */
+.reveal{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:900px){
+  #sidebar{display:none}
+  #topbar{display:flex}
+  #main{margin-left:0;padding-top:56px}
+  .section{padding:4rem 1.5rem 3rem}
+  #hero{padding:3rem 1.5rem}
+  .hero-stats{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .result-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .hero-name{font-size:3rem}
+  .ach-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- cosmos canvas -->
+<canvas id="cosmos"></canvas>
+
+<!-- Sidebar Nav -->
+<aside id="sidebar">
+  <div class="logo">DAIKI<span>.</span></div>
+  <nav>
+    <a href="#hero"         class="nav-link" data-section="hero"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#about"        class="nav-link" data-section="about"><i class="fa-solid fa-user"></i> About</a>
+    <a href="#skills"       class="nav-link" data-section="skills"><i class="fa-solid fa-code"></i> Skills</a>
+    <a href="#research"     class="nav-link" data-section="research"><i class="fa-solid fa-satellite"></i> Research</a>
+    <a href="#achievements" class="nav-link" data-section="achievements"><i class="fa-solid fa-award"></i> Achievements</a>
+    <a href="#experience"   class="nav-link" data-section="experience"><i class="fa-solid fa-timeline"></i> Experience</a>
+    <a href="#contact"      class="nav-link" data-section="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+  </nav>
+  <button id="lang-btn">JA / EN</button>
+</aside>
+
+<!-- Mobile topbar -->
+<div id="topbar">
+  <div class="logo">DAIKI<span>.</span></div>
+  <button id="hamburger"><i class="fa-solid fa-bars"></i></button>
+</div>
+<div id="mobile-menu">
+  <a href="#hero"         class="nav-link m-link"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="#about"        class="nav-link m-link"><i class="fa-solid fa-user"></i> About</a>
+  <a href="#skills"       class="nav-link m-link"><i class="fa-solid fa-code"></i> Skills</a>
+  <a href="#research"     class="nav-link m-link"><i class="fa-solid fa-satellite"></i> Research</a>
+  <a href="#achievements" class="nav-link m-link"><i class="fa-solid fa-award"></i> Achievements</a>
+  <a href="#experience"   class="nav-link m-link"><i class="fa-solid fa-timeline"></i> Experience</a>
+  <a href="#contact"      class="nav-link m-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+  <button id="lang-btn-m" style="font-family:var(--font-disp);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--border);padding:.45rem 1rem;cursor:pointer;margin-top:1rem">JA / EN</button>
+</div>
+
+<div id="main">
+
+  <!-- HERO -->
+  <section id="hero" class="section">
+    <div class="hero-eyebrow" id="hero-eyebrow">Hello, I'm</div>
+    <h1 class="hero-name">
+      <span class="solid" id="hero-name-ja"></span><br>
+      <span class="outline" id="hero-name-en"></span>
+    </h1>
+    <div class="hero-en" id="hero-roman"></div>
+    <div class="hero-title-tag" id="hero-title"></div>
+    <p class="hero-desc" id="hero-desc"></p>
+    <a href="#research" class="hero-cta" id="hero-cta">
+      <i class="fa-solid fa-arrow-right"></i> <span id="hero-cta-label"></span>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">88<span style="font-size:1.8rem">%</span></div>
+        <div class="stat-label" id="stat1-label"></div>
+      </div>
+      <div>
+        <div class="stat-num">65<span style="font-size:1.8rem">%</span></div>
+        <div class="stat-label" id="stat2-label"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section reveal">
+    <div class="sec-label" id="lbl-about"></div>
+    <h2 class="sec-title">ABOUT <span class="outline">ME</span></h2>
+    <div class="about-grid">
+      <div class="about-text" id="about-text"></div>
+      <div class="meta-list" id="meta-list"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section reveal">
+    <div class="sec-label" id="lbl-skills"></div>
+    <h2 class="sec-title">TECH <span class="outline">STACK</span></h2>
+    <div class="legend">
+      <div class="legend-item"><div class="dot-3"></div><span id="leg3"></span></div>
+      <div class="legend-item"><div class="dot-2"></div><span id="leg2"></span></div>
+      <div class="legend-item"><div class="dot-1"></div><span id="leg1"></span></div>
+    </div>
+    <div class="skills-grid" id="skills-grid"></div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="section reveal">
+    <div class="sec-label" id="lbl-research"></div>
+    <h2 class="sec-title">RE<span class="outline">SEARCH</span></h2>
+    <div style="margin-top:3rem" id="research-list"></div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section reveal">
+    <div class="sec-label" id="lbl-ach"></div>
+    <h2 class="sec-title">ACHIEVE<span class="outline">MENTS</span></h2>
+    <div class="ach-grid" id="ach-grid"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section reveal">
+    <div class="sec-label" id="lbl-exp"></div>
+    <h2 class="sec-title">EXPERI<span class="outline">ENCE</span></h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section reveal">
+    <div class="sec-label" id="lbl-contact"></div>
+    <div class="contact-inner">
+      <h2 class="contact-headline">GET IN <br><span class="outline">TOUCH</span></h2>
+      <p class="contact-desc" id="contact-desc"></p>
+      <a href="mailto:fujimoto.w.28@gmail.com" class="contact-email">
+        <i class="fa-regular fa-envelope"></i>
+        <span id="contact-btn-label"></span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="padding:2rem 4rem;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);font-family:var(--font-disp);letter-spacing:.08em">
+    &copy; <span id="yr"></span> DAIKI FUJIMOTO — All rights reserved.
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay">
+  <div id="modal-box">
+    <div id="modal-head">
+      <div id="modal-tag"></div>
+      <div id="modal-title-el"></div>
+    </div>
+    <button id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── COSMOS CANVAS ───────────────────────────────────────── */
+(function(){
+  const c=document.getElementById('cosmos'),ctx=c.getContext('2d');
+  let w,h,particles=[];
+  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;init()}
+  function init(){
+    particles=[];
+    for(let i=0;i<80;i++)particles.push({
+      x:Math.random()*w,y:Math.random()*h,
+      r:Math.random()*.8+.2,
+      vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,
+      a:Math.random()
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;
+      if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(191,0,255,${p.a*.5})`;ctx.fill();
+    });
+    // connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(0,255,229,${(1-d/120)*.06})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  resize();draw();
+})();
+
+/* ── DATA ────────────────────────────────────────────────── */
+const DATA={
+ja:{
+  heroName:'藤本 大樹',heroNameEn:'FUJIMOTO',heroRoman:'Daiki FUJIMOTO',
+  heroTitle:'中央大学大学院 修士1年',
+  heroDesc:'ロボット工学と自律制御の研究者。IMUとエンコーダのセンサフュージョンによる独自相補フィルタで、月面群ロボットの位置推定誤差を最大88%削減。チームで高め合える環境で力を発揮します。',
+  heroCta:'研究を見る',
+  stat1:'下り坂誤差削減',stat2:'平面誤差削減(RMSE)',
+  lblAbout:'Who I Am',lblSkills:'技術スタック',lblResearch:'研究内容',
+  lblAch:'実績',lblExp:'経歴',lblContact:'連絡先',
+  leg3:'Advanced',leg2:'Intermediate',leg1:'Basic',
+  about:[
+    '中央大学大学院理工学研究科にて、月面溶岩チューブ探査を目指す小型群ロボット「RED」の自律制御を研究しています。',
+    '通信途絶時の自律帰還システムを自ら提案・開発。物理モデルに基づく独自の相補フィルタにより、砂地・坂道環境での位置推定誤差を大幅に削減しました。',
+    '競争より協調を重んじ、チームで一丸となって課題解決に取り組むことに最もやりがいを感じます。'
+  ],
+  motto:'迷ったら、勇気がいる方を選ぶ。',
+  meta:[
+    {icon:'fa-graduation-cap',label:'所属',val:'中央大学大学院 理工学研究科'},
+    {icon:'fa-rocket',label:'プロジェクト',val:'ムーンショット型研究開発事業'},
+    {icon:'fa-microchip',label:'専門',val:'自律ロボット / センサフュージョン'},
+    {icon:'fa-envelope',label:'Email',val:'fujimoto.w.28@gmail.com'},
+  ],
+  skills:[
+    {cat:'Programming',icon:'fa-code',items:[
+      {name:'Python',lv:3,note:'センサデータ処理・制御・解析'},
+      {name:'C / C++',lv:2,note:''},
+      {name:'MATLAB',lv:2,note:'シミュレーション・解析'},
+      {name:'ROS',lv:1,note:'基礎'},
+      {name:'Shell Script',lv:1,note:''},
+    ]},
+    {cat:'Hardware & Robotics',icon:'fa-microchip',items:[
+      {name:'Raspberry Pi',lv:3,note:'REDロボット制御'},
+      {name:'IMU / エンコーダ',lv:3,note:'センサフュージョン'},
+      {name:'UWB測位',lv:2,note:'自己位置推定'},
+      {name:'Arduino',lv:2,note:''},
+      {name:'相補フィルタ設計',lv:3,note:'独自物理モデル'},
+    ]},
+    {cat:'Data & ML',icon:'fa-brain',items:[
+      {name:'NumPy / pandas',lv:3,note:''},
+      {name:'matplotlib',lv:3,note:'実験データ可視化'},
+      {name:'機械学習（基礎）',lv:2,note:'scikit-learn'},
+      {name:'時系列データ解析',lv:2,note:''},
+      {name:'Jupyter',lv:3,note:''},
+    ]},
+    {cat:'Tools',icon:'fa-toolbox',items:[
+      {name:'Git / GitHub',lv:2,note:''},
+      {name:'LaTeX',lv:2,note:''},
+      {name:'Linux',lv:2,note:'Raspberry Pi OS / Ubuntu'},
+    ]},
+  ],
+  research:[{
+    period:'2024年度〜 修士課程',
+    org:'中央大学大学院 知能遠隔制御システム研究室（國井研）',
+    title:'群ロボット通信途絶時の自律帰還システム開発',
+    desc:'月面溶岩チューブ探査群ロボット「RED」の通信途絶時自律帰還システムを設計・開発。IMU×エンコーダの独自相補フィルタにより砂地RMSE 65%削減・下り坂誤差88%削減を実現。',
+    icon:'fa-satellite',
+    details:{
+      tag:'研究テーマ',
+      body:`
+<h4>研究背景</h4>
+<p>JAXA・産業技術総合研究所などと進めるムーンショット型研究開発事業の一環として、低コスト・小型群ロボット「RED」による月面自律探査を研究しています。</p>
+<p>入り組んだ洞窟地形ではUWB測位が途絶するリスクがあり、位置を見失ったまま動けなくなることはミッション失敗に直結します。私はこの課題を自ら分析し、「通信途絶時の自律帰還システム」を研究テーマとして提案しました。</p>
+<h4>技術アプローチ</h4>
+<p>REDはIMUとエンコーダのみを搭載。砂地での車輪スリップを物理モデルとして定式化し、独自の相補フィルタを設計・実装。IMUとエンコーダをリアルタイムで融合・補正します。</p>
+<div class="result-row">
+  <div class="result-box"><div class="num">65%</div><div class="sub">平面RMSE削減<br>0.100m → 0.035m</div></div>
+  <div class="result-box"><div class="num">88%</div><div class="sub">下り坂誤差削減<br>0.333m → 0.040m</div></div>
+</div>
+<h4>実験環境</h4>
+<p>週6日の大学内実験に加え、JAXA相模原実験棟での大規模砂地実験を実施。設計・実装・実験・評価まで一貫して担当しました。</p>
+<a href="https://moonshot.r.chuo-u.ac.jp/kunii/" target="_blank" rel="noopener" class="modal-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> ムーンショットプロジェクト</a>
+`
+    }
+  }],
+  achievements:[
+    {date:'2026年5月',title:'BS日テレ「ガリレオX」 出演',summary:'月面群ロボット研究の特集回に実験映像とともに出演。研究内容が全国放送された。',
+     details:`<p>「小型群ロボット、月へ 逆転の発想で探査と拠点構築を目指す」にて、実験中の様子とともに研究内容が紹介されました。</p>
+<div style="position:relative;padding-top:56.25%;margin:1rem 0;background:#000">
+<iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/15Ob3HZnR8k" frameborder="0" allowfullscreen></iframe>
+</div>`},
+    {date:'2026年1〜2月',title:'NHK-BS「フロンティア」 出演',summary:'「日本発 月面ロボット最前線」にて取材・出演。ロボット操作および研究説明を担当。',
+     details:`<p>NHK-BS「フロンティア」の「日本発 月面ロボット最前線」（2026年1〜2月放送）にて、研究内容とロボット実演が紹介されました。取材陣への説明・操作を担当し映像にも出演しています。</p>`},
+    {date:'2026年1月',title:'SPEXA / ISIEX 国際宇宙展 出展',summary:'東京ビッグサイトでの国際宇宙展にて研究室代表としてブース説明を担当。',
+     details:`<p>国際宇宙ビジネス展「SPEXA」および2026国際宇宙産業展「ISIEX」（東京ビッグサイト）に研究室代表として出展。宇宙関連企業・研究機関の来場者に対してREDの技術説明を担当しました。</p>`},
+    {date:'2025年〜',title:'JAXA相模原実験棟での実証実験',summary:'月面環境を模した大規模砂地での実機検証を実施。週6日の実験サイクルで提案手法の有効性を実証。',
+     details:`<p>JAXA相模原キャンパスの探査実験棟にて、月面軟弱地盤を模した大規模砂地環境での実機検証を実施。設計→実装→実験→評価のサイクルを繰り返し、提案手法の有効性を実証しました。</p>
+<div class="result-row">
+<div class="result-box"><div class="num">6</div><div class="sub">days/week<br>実験頻度</div></div>
+<div class="result-box"><div class="num">88%</div><div class="sub">downhill<br>誤差削減率</div></div>
+</div>`},
+  ],
+  timeline:[
+    {year:'〜2023年3月',title:'中央大学 理工学部',sub:'電気電子情報通信工学科',body:'電気・電子・情報通信の分野を幅広く学ぶ。PythonとRaspberry Piを用いたロボット制御の基礎を習得。'},
+    {year:'2023年4月〜',title:'中央大学大学院 理工学研究科',sub:'電気電子情報通信工学専攻 修士1年（國井研究室）',body:'ムーンショット型研究開発事業に参画。群ロボットREDの通信途絶時自律帰還システムを自ら提案・開発。JAXA・産業技術総合研究所・東京農工大学との共同研究に従事。'},
+    {year:'2026年1月',title:'国際宇宙展 SPEXA / ISIEX 出展',sub:'東京ビッグサイト',body:'研究室代表としてブース出展・技術説明を担当。'},
+    {year:'2026年1〜2月',title:'NHK-BS「フロンティア」 出演',sub:'「日本発 月面ロボット最前線」',body:'取材対応・ロボット操作を担当し全国放送に出演。'},
+    {year:'2026年5月',title:'BS日テレ「ガリレオX」 出演',sub:'「小型群ロボット、月へ」',body:'研究特集回に出演、研究内容が全国放送された。'},
+  ],
+  contactDesc:'研究・技術についてのご質問、共同研究のご提案など、お気軽にご連絡ください。',
+  contactBtn:'メールを送る',
+},
+en:{
+  heroName:'Daiki FUJIMOTO',heroNameEn:'FUJIMOTO',heroRoman:'Daiki FUJIMOTO',
+  heroTitle:'Master\'s Student — Chuo University',
+  heroDesc:'Robotics researcher focused on autonomous control and sensor fusion. Designed a custom complementary filter that slashes position estimation error by up to 88% for lunar swarm robots operating on loose terrain.',
+  heroCta:'View Research',
+  stat1:'Error Reduction (Slope)',stat2:'RMSE Reduction (Flat)',
+  lblAbout:'Who I Am',lblSkills:'Tech Stack',lblResearch:'Research',
+  lblAch:'Achievements',lblExp:'Experience',lblContact:'Contact',
+  leg3:'Advanced',leg2:'Intermediate',leg1:'Basic',
+  about:[
+    'Graduate researcher at Chuo University Graduate School of Science and Engineering, working on autonomous control of the small swarm robot "RED" targeting lunar lava tube exploration.',
+    'I proposed and independently developed an autonomous return system for communication-loss scenarios, implementing a custom complementary filter grounded in a physical slip model — achieving up to 88% error reduction on slopes.',
+    'I thrive in collaborative, psychologically safe environments where the whole team grows together.'
+  ],
+  motto:'When in doubt, choose the path that takes courage.',
+  meta:[
+    {icon:'fa-graduation-cap',label:'Affiliation',val:'Chuo Univ. Graduate School of Sci. & Eng.'},
+    {icon:'fa-rocket',label:'Project',val:'Moonshot R&D Program (JAXA Collaboration)'},
+    {icon:'fa-microchip',label:'Expertise',val:'Autonomous Robotics / Sensor Fusion'},
+    {icon:'fa-envelope',label:'Email',val:'fujimoto.w.28@gmail.com'},
+  ],
+  skills:[
+    {cat:'Programming',icon:'fa-code',items:[
+      {name:'Python',lv:3,note:'Sensor data processing, control, analysis'},
+      {name:'C / C++',lv:2,note:''},
+      {name:'MATLAB',lv:2,note:'Simulation & analysis'},
+      {name:'ROS',lv:1,note:'Basics'},
+      {name:'Shell Script',lv:1,note:''},
+    ]},
+    {cat:'Hardware & Robotics',icon:'fa-microchip',items:[
+      {name:'Raspberry Pi',lv:3,note:'RED robot control'},
+      {name:'IMU / Encoder',lv:3,note:'Sensor fusion'},
+      {name:'UWB Positioning',lv:2,note:'Self-localization'},
+      {name:'Arduino',lv:2,note:''},
+      {name:'Complementary Filter',lv:3,note:'Custom physical model'},
+    ]},
+    {cat:'Data & ML',icon:'fa-brain',items:[
+      {name:'NumPy / pandas',lv:3,note:''},
+      {name:'matplotlib',lv:3,note:'Experimental data visualization'},
+      {name:'Machine Learning',lv:2,note:'scikit-learn basics'},
+      {name:'Time-Series Analysis',lv:2,note:''},
+      {name:'Jupyter',lv:3,note:''},
+    ]},
+    {cat:'Tools',icon:'fa-toolbox',items:[
+      {name:'Git / GitHub',lv:2,note:''},
+      {name:'LaTeX',lv:2,note:''},
+      {name:'Linux',lv:2,note:'Raspberry Pi OS / Ubuntu'},
+    ]},
+  ],
+  research:[{
+    period:'FY2024– Master\'s Program',
+    org:'Chuo Univ. — Intelligent Remote Control Systems Lab (Kunii Lab)',
+    title:'Autonomous Return System for Swarm Robots on Communication Loss',
+    desc:'Designed a custom complementary filter for the swarm robot RED, fusing IMU and encoder data to achieve 65% RMSE reduction on flat terrain and 88% mean error reduction on slopes.',
+    icon:'fa-satellite',
+    details:{
+      tag:'Research Theme',
+      body:`
+<h4>Background</h4>
+<p>As part of Japan's Moonshot R&D Program (Cabinet Office), we develop low-cost swarm robots for lunar lava tube exploration in collaboration with JAXA and AIST.</p>
+<p>In complex cave terrain, UWB positioning may be lost at any time. A robot that cannot locate itself is a mission failure. I identified this gap and proposed the autonomous return system as my research theme.</p>
+<h4>Technical Approach</h4>
+<p>RED carries only an IMU and encoder. I formalized wheel slip characteristics as a physical model and derived gains for a custom complementary filter that fuses both sensors in real time.</p>
+<div class="result-row">
+  <div class="result-box"><div class="num">65%</div><div class="sub">Flat RMSE<br>0.100m → 0.035m</div></div>
+  <div class="result-box"><div class="num">88%</div><div class="sub">Slope Mean Error<br>0.333m → 0.040m</div></div>
+</div>
+<h4>Experimental Setup</h4>
+<p>Validated in the lab 6 days/week and at the JAXA Sagamihara experimental building (large-scale sand environment). I handled design, implementation, testing, and evaluation end-to-end.</p>
+<a href="https://moonshot.r.chuo-u.ac.jp/kunii/" target="_blank" rel="noopener" class="modal-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Moonshot Project</a>
+`
+    }
+  }],
+  achievements:[
+    {date:'May 2026',title:'BS NTV "Galileo X" TV Appearance',summary:'Featured in a special episode on lunar swarm robots; experimental footage and research overview broadcast nationwide.',
+     details:`<p>"Small Swarm Robots to the Moon: Aiming for Exploration and Base Construction with Reverse Thinking" — research and experimental footage featured on the program.</p>
+<div style="position:relative;padding-top:56.25%;margin:1rem 0;background:#000">
+<iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/15Ob3HZnR8k" frameborder="0" allowfullscreen></iframe>
+</div>`},
+    {date:'Jan–Feb 2026',title:'NHK-BS "Frontiers" TV Appearance',summary:'"Japan\'s Frontier of Lunar Robots" — handled robot operation and technical explanation for the filming crew.',
+     details:`<p>The NHK-BS program "Frontiers" (Jan–Feb 2026) "Japan's Frontier of Lunar Robots" featured the research. I handled robot operation and explanation during filming and appeared in the broadcast.</p>`},
+    {date:'Jan 2026',title:'SPEXA / ISIEX International Space Exhibition',summary:'Represented the lab at Tokyo Big Sight; delivered booth presentations on RED technology to space industry visitors.',
+     details:`<p>Participated as lab representative at SPEXA and ISIEX (Tokyo Big Sight). Delivered technical presentations on swarm robot RED to space industry professionals and researchers.</p>`},
+    {date:'2025–',title:'JAXA Sagamihara Experimental Facility Testing',summary:'Conducted physical validation in large-scale sand terrain simulating lunar soft ground; achieved 88% error reduction on slopes.',
+     details:`<p>Validated the proposed method at JAXA's exploration experimental building in Sagamihara — a large sand environment that simulates lunar soft ground — in addition to daily university lab experiments.</p>
+<div class="result-row">
+<div class="result-box"><div class="num">6</div><div class="sub">days/week<br>experiment rate</div></div>
+<div class="result-box"><div class="num">88%</div><div class="sub">downhill<br>error reduction</div></div>
+</div>`},
+  ],
+  timeline:[
+    {year:'–Mar 2023',title:'Chuo University, Faculty of Science and Engineering',sub:'Dept. of Electrical, Electronic, and Communication Engineering',body:'Studied electrical, electronic, and information communication engineering. Acquired foundations in robot control using Python and Raspberry Pi.'},
+    {year:'Apr 2023–',title:'Chuo University Graduate School of Science and Engineering',sub:'Dept. of EE & CE — Kunii Lab (M1)',body:'Participating in the Moonshot R&D Program. Proposed and developed the autonomous return system for RED. Joint research with JAXA, AIST, and Tokyo University of Agriculture and Technology.'},
+    {year:'Jan 2026',title:'SPEXA / ISIEX International Space Exhibition',sub:'Tokyo Big Sight',body:'Lab representative; handled booth presentation for RED technology.'},
+    {year:'Jan–Feb 2026',title:'NHK-BS "Frontiers" Filming & Broadcast',sub:'"Japan\'s Frontier of Lunar Robots"',body:'Handled robot operation and explanation; appeared in nationwide broadcast.'},
+    {year:'May 2026',title:'BS NTV "Galileo X" Broadcast',sub:'"Small Swarm Robots to the Moon"',body:'Research and experimental footage featured in a special space robotics program.'},
+  ],
+  contactDesc:'Feel free to reach out about research topics, technical discussions, or collaboration opportunities.',
+  contactBtn:'Send Email',
+}};
+
+/* ── RENDER ──────────────────────────────────────────────── */
+let lang='ja';
+function render(l){
+  lang=l;
+  const d=DATA[l];
+  document.documentElement.lang=l;
+  document.title=`Portfolio | ${d.heroName}`;
+
+  // Hero
+  t('hero-name-ja', d.heroName);
+  t('hero-name-en', d.heroNameEn);
+  t('hero-roman', d.heroRoman);
+  t('hero-title', d.heroTitle);
+  t('hero-desc', d.heroDesc);
+  t('hero-cta-label', d.heroCta);
+  t('stat1-label', d.stat1);
+  t('stat2-label', d.stat2);
+
+  // Section labels
+  t('lbl-about', d.lblAbout);
+  t('lbl-skills', d.lblSkills);
+  t('lbl-research', d.lblResearch);
+  t('lbl-ach', d.lblAch);
+  t('lbl-exp', d.lblExp);
+  t('lbl-contact', d.lblContact);
+  t('leg3', d.leg3); t('leg2', d.leg2); t('leg1', d.leg1);
+
+  // About
+  const aboutEl=document.getElementById('about-text');
+  aboutEl.innerHTML=d.about.map(p=>`<p>${p}</p>`).join('')
+    +`<blockquote class="motto">${d.motto}</blockquote>`;
+  const metaEl=document.getElementById('meta-list');
+  metaEl.innerHTML=d.meta.map(m=>`
+    <div class="meta-item">
+      <div class="meta-icon"><i class="fa-solid ${m.icon}"></i></div>
+      <div class="meta-body"><div class="label">${m.label}</div><div class="val">${m.val}</div></div>
+    </div>`).join('');
+
+  // Skills
+  const lvClass={3:'stag-3',2:'stag-2',1:'stag-1'};
+  document.getElementById('skills-grid').innerHTML=d.skills.map(g=>`
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-card-icon"><i class="fa-solid ${g.icon}"></i></div>
+        <div class="skill-card-cat">${g.cat}</div>
+      </div>
+      <div class="skill-tags">${g.items.map(item=>`
+        <div>
+          <span class="stag ${lvClass[item.lv]}">${item.name}</span>
+          ${item.note?`<span class="stag-note">${item.note}</span>`:''}
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  // Research
+  document.getElementById('research-list').innerHTML=d.research.map((r,i)=>`
+    <div class="research-card" data-res="${i}">
+      <div class="research-icon-wrap"><i class="fa-solid ${r.icon}"></i></div>
+      <div>
+        <div class="research-period">${r.period}</div>
+        <div class="research-org">${r.org}</div>
+        <div class="research-title">${r.title}</div>
+        <div class="research-desc">${r.desc}</div>
+        <div class="research-more">${l==='ja'?'詳細を見る':'View Details'} <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></div>
+      </div>
+    </div>`).join('');
+
+  // Achievements
+  document.getElementById('ach-grid').innerHTML=d.achievements.map((a,i)=>`
+    <div class="ach-card" data-ach="${i}">
+      <div class="ach-corner"></div>
+      <div class="ach-date">${a.date}</div>
+      <div class="ach-title">${a.title}</div>
+      <div class="ach-summary">${a.summary}</div>
+      <div class="ach-arrow">${l==='ja'?'詳細':'Details'} <i class="fa-solid fa-arrow-right" style="font-size:.55rem"></i></div>
+    </div>`).join('');
+
+  // Timeline
+  document.getElementById('timeline').innerHTML=d.timeline.map(e=>`
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">${e.year}</div>
+      <div class="tl-title">${e.title}</div>
+      <div class="tl-sub">${e.sub}</div>
+      <div class="tl-body">${e.body}</div>
+    </div>`).join('');
+
+  // Contact
+  t('contact-desc', d.contactDesc);
+  t('contact-btn-label', d.contactBtn);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+function t(id,val){const el=document.getElementById(id);if(el)el.textContent=val;}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+function openModal(tag,title,body){
+  document.getElementById('modal-tag').textContent=tag;
+  document.getElementById('modal-title-el').textContent=title;
+  document.getElementById('modal-body').innerHTML=body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.classList.add('no-scroll');
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.classList.remove('no-scroll');
+}
+document.getElementById('modal-close').addEventListener('click',closeModal);
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('modal-overlay'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ── EVENTS ──────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  // lang detect
+  const bl=navigator.language||'';
+  if(!bl.startsWith('ja'))lang='en';
+  render(lang);
+
+  document.getElementById('lang-btn').addEventListener('click',()=>{render(lang==='ja'?'en':'ja');});
+  const langBtnM=document.getElementById('lang-btn-m');
+  if(langBtnM)langBtnM.addEventListener('click',()=>{render(lang==='ja'?'en':'ja');});
+
+  // Research modal
+  document.getElementById('research-list').addEventListener('click',e=>{
+    const card=e.target.closest('[data-res]');
+    if(!card)return;
+    const r=DATA[lang].research[+card.dataset.res];
+    openModal(r.details.tag,r.title,r.details.body);
+  });
+  // Achievement modal
+  document.getElementById('ach-grid').addEventListener('click',e=>{
+    const card=e.target.closest('[data-ach]');
+    if(!card)return;
+    const a=DATA[lang].achievements[+card.dataset.ach];
+    openModal(DATA[lang].lblAch,a.title,a.details);
+  });
+
+  // Mobile menu
+  const hamburger=document.getElementById('hamburger');
+  const mobileMenu=document.getElementById('mobile-menu');
+  hamburger.addEventListener('click',()=>{
+    mobileMenu.classList.toggle('open');
+    hamburger.querySelector('i').className=mobileMenu.classList.contains('open')?'fa-solid fa-xmark':'fa-solid fa-bars';
+  });
+  document.querySelectorAll('.m-link').forEach(l=>l.addEventListener('click',()=>{
+    mobileMenu.classList.remove('open');
+    hamburger.querySelector('i').className='fa-solid fa-bars';
+  }));
+
+  // Scroll reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Active nav highlight
+  const sections=document.querySelectorAll('.section');
+  const navLinks=document.querySelectorAll('.nav-link[data-section]');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        const active=document.querySelector(`.nav-link[data-section="${e.target.id}"]`);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{threshold:.3});
+  sections.forEach(s=>io.observe(s));
+});
+</script>
+</body>
+</html>
